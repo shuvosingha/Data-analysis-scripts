@@ -1,0 +1,3603 @@
+{smcl}
+{com}{sf}{ul off}{txt}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}D:\All works\Rukan Sir\Courses\Pre conference course\Data analysis.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res}27 Sep 2025, 22:13:12
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. import excel "D:\All works\Rukan Sir\Courses\Pre conference course\Time event data set_CM_18 feb.xlsx", sheet("Time event data") firstrow clear
+{res}{text}(18 vars, 1,383 obs)
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. describe
+
+{txt}Contains data
+ Observations:{res}         1,383                  
+{txt}    Variables:{res}            18                  
+{txt}{hline}
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+{hline}
+{p 0 48}{res}{bind:FID            }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}FID{p_end}
+{p 0 48}{bind:AID            }{txt}{bind: int     }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}AID{p_end}
+{p 0 48}{bind:E_date         }{txt}{bind: int     }{bind:%td..     }{space 1}{bind:         }{bind:  }{res}{res}E_date{p_end}
+{p 0 48}{bind:E_age          }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}E_age{p_end}
+{p 0 48}{bind:Ex_date        }{txt}{bind: int     }{bind:%td..     }{space 1}{bind:         }{bind:  }{res}{res}Ex_date{p_end}
+{p 0 48}{bind:Ex_age         }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Ex_age{p_end}
+{p 0 48}{bind:Follow_up      }{txt}{bind: int     }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Follow_up{p_end}
+{p 0 48}{bind:Event_CM       }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Event_CM{p_end}
+{p 0 48}{bind:CMG1           }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}CMG 1{p_end}
+{p 0 48}{bind:CMG2           }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}CMG2{p_end}
+{p 0 48}{bind:CMG3           }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}CMG3{p_end}
+{p 0 48}{bind:CM_grade       }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}CM_grade{p_end}
+{p 0 48}{bind:Event_dynamic  }{txt}{bind: str17   }{bind:%17s      }{space 1}{bind:         }{bind:  }{res}{res}Event_dynamic{p_end}
+{p 0 48}{bind:BCS            }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}BCS{p_end}
+{p 0 48}{bind:Parity         }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Parity{p_end}
+{p 0 48}{bind:Stage_l        }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Stage_l{p_end}
+{p 0 48}{bind:Milk_y_l       }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Milk_y_l{p_end}
+{p 0 48}{bind:Part_d         }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Part_d{p_end}
+{txt}{hline}
+Sorted by: 
+     Note: {res}Dataset has changed since last saved.
+{txt}
+{com}. tabstat BCS Parity Stage_l Milk_y_l Part_d, by(FID) stats(mean sd count min max) columns(statistics)
+
+{txt}Summary for variables: BCS Parity Stage_l Milk_y_l Part_d
+Group variable: FID (FID)
+
+{ralign 8:FID} {...}
+{c |}      Mean        SD         N       Min       Max
+{hline 9}{c +}{hline 50}
+{ralign 8:1} {...}
+{c |}{...}
+ {res} 3.440476  .2839978        21         3         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.190476  .8135753        21         1         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res}  1.47619  .8135753        21         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 23.04762  10.32703        21        10        45
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 80.14286  77.33452        21         9       270
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:2} {...}
+{c |}{...}
+ {res} 3.160256  .2257093        39      2.75       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}        3  1.277333        39         1         5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.102564  .8206182        39         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 10.91026  5.152761        39         1        18
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 147.7949  94.27317        39         1       360
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:3} {...}
+{c |}{...}
+ {res} 3.354839  .3012072        31         3         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.064516  .9286364        31         1         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.451613  .6238969        31         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 15.29032  3.237216        31        10        20
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 87.09677  60.44576        31         9       240
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:4} {...}
+{c |}{...}
+ {res} 3.091518  .2465883       112      2.75       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.642857  2.043919       112         1        10
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.598214  .7408277       112         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 13.88393  4.590915       112         5        28
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 105.2857  98.54157       112         0       630
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:5} {...}
+{c |}{...}
+ {res} 3.259091  .2720108        55      2.75         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 3.236364   1.83549        55         1        10
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.563636   .811118        55         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 16.18182  5.157127        55         8        31
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 91.58182  100.6178        55         3       462
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:6} {...}
+{c |}{...}
+ {res} 3.131579  .1930821        19         3       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.789474  1.548438        19         1         6
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.631579  .8306976        19         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 15.18421  5.732971        19         8        27
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 119.0526  125.0242        19         6       450
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:7} {...}
+{c |}{...}
+ {res} 3.208333   .295804        36      2.75         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.361111  1.174802        36         1         6
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.805556  .8558853        36         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 11.86111  4.162093        36         5        20
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 137.5833  124.9366        36         0       420
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:8} {...}
+{c |}{...}
+ {res} 3.402174  .1247527        23      3.25       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.608696  1.076152        23         1         5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.608696  .7827185        23         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res}       14  5.791844        23         4        25
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 131.3913  150.0487        23         1       540
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:9} {...}
+{c |}{...}
+ {res}   3.1875  .2417624        28         3       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.892857  1.499118        28         1         7
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.035714  .8811669        28         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 13.82143  5.157185        28         3        22
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 176.8929  116.4774        28         3       330
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:10} {...}
+{c |}{...}
+ {res} 3.232759  .1881659        29      2.75       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.931034    1.2516        29         1         6
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.655172  .8139789        29         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 17.13793  3.719871        29        11        26
+{space 8} {...}
+{txt}{c |}{...}
+ {res}  130.069   128.554        29         2       420
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:11} {...}
+{c |}{...}
+ {res}     3.25   .199431        23      2.75       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.826087  1.402989        23         1         6
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.565217  .7877521        23         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 13.65217  3.675579        23         7        20
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 107.7826  113.4212        23         1       420
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:12} {...}
+{c |}{...}
+ {res} 3.163793  .2243628        29      2.75       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 3.793103  1.473075        29         1         7
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.172414  .9284767        29         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 14.60345  5.048655        29       1.5        22
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 157.8621  117.8476        29         1       360
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:13} {...}
+{c |}{...}
+ {res} 3.264706  .1840329        34         3       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 3.147059  1.351371        34         1         6
+{space 8} {...}
+{txt}{c |}{...}
+ {res}        2  .8528029        34         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 12.80882  4.661276        34         2        22
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 175.7353  144.3116        34         2       480
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:14} {...}
+{c |}{...}
+ {res} 3.141892  .1506991        37      2.75       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.027027  1.142281        37         1         5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.594595  .8319809        37         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 14.63514  4.315104        37         5        22
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 110.9459  122.0378        37         0       480
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:15} {...}
+{c |}{...}
+ {res}     3.25  .2041241        76      2.75       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}     3.75  1.744515        76         1        10
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.644737  .8116477        76         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 10.26974  4.337773        76         2        20
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 108.5921  109.0358        76         1       390
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:16} {...}
+{c |}{...}
+ {res} 3.322727   .213398        55      2.75         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 3.090909  1.974586        55         1        12
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.654545  .9470848        55         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 12.98182  5.338508        55         1        28
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 104.4727  108.7576        55         0       319
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:17} {...}
+{c |}{...}
+ {res} 3.159091  .1855964        33      2.75       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.606061  .7044233        33         1         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.969697  .8472326        33         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 13.24242  4.899173        33         3        24
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 139.9394  101.3416        33         4       360
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:18} {...}
+{c |}{...}
+ {res} 3.261628  .1886156        43         3       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.209302  1.319418        43         1         5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.488372  .7675593        43         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 11.32558  5.213174        43         3        20
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 92.72093  115.1865        43         3       540
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:19} {...}
+{c |}{...}
+ {res} 3.261905  .1672608        21         3       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}  2.47619  1.503963        21         1         5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.428571  .6761234        21         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 8.238095  2.947961        21         4        14
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 94.71429  116.8196        21         4       390
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:20} {...}
+{c |}{...}
+ {res} 3.239224  .2293475       116      2.75         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res}  2.62931  1.115349       116         1         6
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.612069   .788742       116         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 13.53448  5.635958       116         3        26
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 110.0259  117.3416       116         0       480
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:21} {...}
+{c |}{...}
+ {res}      3.2  .2311888        30      2.75      3.75
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.866667  1.041661        30         1         5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}      1.8  .8051558        30         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 7.816667  4.755185        30         1        18
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 164.3667  133.5983        30         1       480
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:22} {...}
+{c |}{...}
+ {res} 3.277985  .2274639       402      2.75       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.641791  1.795268       402         1        10
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.716418  .8759343       402         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 13.66045   6.22488       402         1        47
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 127.6443  133.8445       402         0       810
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:23} {...}
+{c |}{...}
+ {res} 3.415254  .2055804        59         3      3.75
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 3.033898    1.4138        59         1         6
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.084746  .8961245        59         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 14.81356  6.680452        59         2        30
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 170.8644  129.1749        59         1       540
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:24} {...}
+{c |}{...}
+ {res} 3.257813  .1616993        32         3       3.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}  1.84375  .7233156        32         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res}   1.6875  .8206017        32         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res}       14   4.26539        32         4        26
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 112.1875  85.82369        32         2       270
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:Total} {...}
+{c |}{...}
+ {res} 3.248735  .2355602      1383      2.75         4
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2.726681   1.61637      1383         1        12
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1.713666  .8449269      1383         1         3
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 13.50253  5.814221      1383         1        47
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 123.1714  120.7562      1383         0       810
+{txt}{hline 9}{c BT}{hline 50}
+
+{com}. tab FID
+
+        {txt}FID {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          1 {c |}{res}         21        1.52        1.52
+{txt}          2 {c |}{res}         39        2.82        4.34
+{txt}          3 {c |}{res}         31        2.24        6.58
+{txt}          4 {c |}{res}        112        8.10       14.68
+{txt}          5 {c |}{res}         55        3.98       18.66
+{txt}          6 {c |}{res}         19        1.37       20.03
+{txt}          7 {c |}{res}         36        2.60       22.63
+{txt}          8 {c |}{res}         23        1.66       24.30
+{txt}          9 {c |}{res}         28        2.02       26.32
+{txt}         10 {c |}{res}         29        2.10       28.42
+{txt}         11 {c |}{res}         23        1.66       30.08
+{txt}         12 {c |}{res}         29        2.10       32.18
+{txt}         13 {c |}{res}         34        2.46       34.63
+{txt}         14 {c |}{res}         37        2.68       37.31
+{txt}         15 {c |}{res}         76        5.50       42.81
+{txt}         16 {c |}{res}         55        3.98       46.78
+{txt}         17 {c |}{res}         33        2.39       49.17
+{txt}         18 {c |}{res}         43        3.11       52.28
+{txt}         19 {c |}{res}         21        1.52       53.80
+{txt}         20 {c |}{res}        116        8.39       62.18
+{txt}         21 {c |}{res}         30        2.17       64.35
+{txt}         22 {c |}{res}        402       29.07       93.42
+{txt}         23 {c |}{res}         59        4.27       97.69
+{txt}         24 {c |}{res}         32        2.31      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+{txt}
+{com}. describe
+
+{txt}Contains data
+ Observations:{res}         1,383                  
+{txt}    Variables:{res}            18                  
+{txt}{hline}
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+{hline}
+{p 0 48}{res}{bind:FID            }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}FID{p_end}
+{p 0 48}{bind:AID            }{txt}{bind: int     }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}AID{p_end}
+{p 0 48}{bind:E_date         }{txt}{bind: int     }{bind:%td..     }{space 1}{bind:         }{bind:  }{res}{res}E_date{p_end}
+{p 0 48}{bind:E_age          }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}E_age{p_end}
+{p 0 48}{bind:Ex_date        }{txt}{bind: int     }{bind:%td..     }{space 1}{bind:         }{bind:  }{res}{res}Ex_date{p_end}
+{p 0 48}{bind:Ex_age         }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Ex_age{p_end}
+{p 0 48}{bind:Follow_up      }{txt}{bind: int     }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Follow_up{p_end}
+{p 0 48}{bind:Event_CM       }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Event_CM{p_end}
+{p 0 48}{bind:CMG1           }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}CMG 1{p_end}
+{p 0 48}{bind:CMG2           }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}CMG2{p_end}
+{p 0 48}{bind:CMG3           }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}CMG3{p_end}
+{p 0 48}{bind:CM_grade       }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}CM_grade{p_end}
+{p 0 48}{bind:Event_dynamic  }{txt}{bind: str17   }{bind:%17s      }{space 1}{bind:         }{bind:  }{res}{res}Event_dynamic{p_end}
+{p 0 48}{bind:BCS            }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}BCS{p_end}
+{p 0 48}{bind:Parity         }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Parity{p_end}
+{p 0 48}{bind:Stage_l        }{txt}{bind: byte    }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Stage_l{p_end}
+{p 0 48}{bind:Milk_y_l       }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Milk_y_l{p_end}
+{p 0 48}{bind:Part_d         }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Part_d{p_end}
+{txt}{hline}
+Sorted by: 
+     Note: {res}Dataset has changed since last saved.
+{txt}
+{com}. tabstat E_age Ex_age Follow_up , by(FID) stats(mean sd count min max) columns(statistics)
+
+{txt}Summary for variables: E_age Ex_age Follow_up
+Group variable: FID (FID)
+
+{ralign 8:FID} {...}
+{c |}      Mean        SD         N       Min       Max
+{hline 9}{c +}{hline 50}
+{ralign 8:1} {...}
+{c |}{...}
+ {res} 1602.619  421.2321        21      1095      2920
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1737.857  430.4635        21      1180      3102
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 135.2381  59.78621        21        10       182
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:2} {...}
+{c |}{...}
+ {res} 2034.795  618.4273        39       730      2920
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2181.256  633.2715        39       896      3102
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 146.4615  57.24731        39         0       182
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:3} {...}
+{c |}{...}
+ {res} 1813.371  461.4951        31      1095      2738
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1978.984  462.6498        31      1277      2920
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 165.6129  32.73497        31        63       182
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:4} {...}
+{c |}{...}
+ {res} 1915.598  934.7789       112      1095      4745
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2033.232  932.6476       112      1110      4923
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 117.6339  60.27026       112         0       182
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:5} {...}
+{c |}{...}
+ {res} 2093.773  669.9539        55    1277.5    4562.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2189.918  659.3477        55    1316.5    4619.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 96.14545  63.99723        55         3       178
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:6} {...}
+{c |}{...}
+ {res} 1796.184  630.0382        19     912.5      3285
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1948.974  620.6088        19    1090.5      3449
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 152.7895  44.82011        19        11       178
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:7} {...}
+{c |}{...}
+ {res} 2129.167  727.3882        36      1095      3650
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2252.028   726.252        36      1271      3826
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 122.8611  61.88983        36         0       179
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:8} {...}
+{c |}{...}
+ {res} 1864.674  392.7954        23    1277.5    2737.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}  1951.63  385.5257        23    1305.5    2748.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 86.95652  59.82739        23         3       179
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:9} {...}
+{c |}{...}
+ {res} 1968.393   547.178        28    1277.5    3467.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2089.429  540.9948        28    1340.5    3646.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 121.0357  62.40399        28        21       179
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:10} {...}
+{c |}{...}
+ {res} 1982.328   456.834        29    1277.5    3102.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}   2114.5  447.3214        29    1309.5    3131.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 132.1724  54.21984        29        20       179
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:11} {...}
+{c |}{...}
+ {res} 1944.022  512.0912        23    1277.5    3102.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2058.065  512.5175        23    1330.5    3281.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 114.0435  51.51917        23        32       179
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:12} {...}
+{c |}{...}
+ {res} 2296.983  537.6725        29    1277.5    3467.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2411.224  530.2628        29    1342.5    3499.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 114.2414  55.00237        29        18       179
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:13} {...}
+{c |}{...}
+ {res} 2061.176  493.2504        34    1277.5    3102.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2164.147  490.1111        34    1340.5    3193.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 102.9706  58.98869        34         6       179
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:14} {...}
+{c |}{...}
+ {res} 1652.365  416.9324        37    1277.5    2737.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1775.338  407.6459        37    1311.5    2765.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}  122.973  63.41902        37        13       176
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:15} {...}
+{c |}{...}
+ {res}  2281.25  636.7481        76    1277.5    4562.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2403.789  640.6831        76    1332.5    4737.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 122.5395  56.51913        76         7       175
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:16} {...}
+{c |}{...}
+ {res} 2040.682  720.7239        55    1277.5    5292.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2163.609  728.0491        55    1279.5    5467.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 122.9273  57.27706        55         0       175
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:17} {...}
+{c |}{...}
+ {res} 1863.712  257.1145        33    1277.5    2372.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2005.227  267.1046        33    1431.5    2543.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 141.5152  53.37258        33         1       171
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:18} {...}
+{c |}{...}
+ {res} 1718.895  481.5876        43    1277.5    2737.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1819.407  474.2757        43    1308.5    2895.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 100.5116  50.28697        43         0       171
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:19} {...}
+{c |}{...}
+ {res}  1816.31  548.9465        21    1277.5    2737.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1932.167  562.2095        21    1306.5    2911.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 115.8571  48.45749        21        29       174
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:20} {...}
+{c |}{...}
+ {res} 1872.198  407.1023       116    1277.5    3102.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1999.319  412.8792       116    1309.5    3281.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 127.1207  52.42936       116        25       179
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:21} {...}
+{c |}{...}
+ {res} 1593.833  380.2062        30    1277.5    2737.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1718.333  409.1548        30    1305.5    2884.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}    124.5  62.41836        30        28       175
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:22} {...}
+{c |}{...}
+ {res} 1876.754  655.2728       402    1277.5    4562.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 1982.542  655.8119       402    1277.5    4672.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 105.7886  55.77285       402         0       173
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:23} {...}
+{c |}{...}
+ {res} 2019.873  516.0371        59    1277.5    3102.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2150.653  511.7064        59    1369.5    3227.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 130.7797  53.91215        59        19       172
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:24} {...}
+{c |}{...}
+ {res} 1585.469  264.0102        32    1277.5    2007.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res}     1709  265.1749        32    1298.5    2171.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 123.5313  50.08315        32        18       171
+{txt}{hline 9}{c +}{hline 50}
+{ralign 8:Total} {...}
+{c |}{...}
+ {res} 1920.653  626.0197      1383       730    5292.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 2038.412  626.4516      1383       896    5467.5
+{space 8} {...}
+{txt}{c |}{...}
+ {res} 117.7585  57.61287      1383         0       182
+{txt}{hline 9}{c BT}{hline 50}
+
+{com}. foreach var in Event_CM CMG1 CMG2 CMG3 CM_grade {c -(}
+{txt}  2{com}.     tabulate `var'
+{txt}  3{com}. {c )-}
+
+   {txt}Event_CM {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          0 {c |}{res}      1,179       85.25       85.25
+{txt}          1 {c |}{res}        204       14.75      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+
+      {txt}CMG 1 {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          0 {c |}{res}      1,336       96.60       96.60
+{txt}          1 {c |}{res}         47        3.40      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+
+       {txt}CMG2 {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          0 {c |}{res}      1,261       91.18       91.18
+{txt}          1 {c |}{res}        122        8.82      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+
+       {txt}CMG3 {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          0 {c |}{res}      1,348       97.47       97.47
+{txt}          1 {c |}{res}         35        2.53      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+
+   {txt}CM_grade {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          1 {c |}{res}         47       23.04       23.04
+{txt}          2 {c |}{res}        122       59.80       82.84
+{txt}          3 {c |}{res}         35       17.16      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}        204      100.00
+{txt}
+{com}. 
+. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. stset Ex_date, id (AID) fail ( Event_CM) enter ( E_date) scale (365)
+
+{txt}Survival-time data settings
+
+{col 12}ID variable: {res}AID
+{col 10}{txt}Failure event: {res}Event_CM!=0 & Event_CM<.
+{col 1}{txt}Observed time interval: {res}(Ex_date[_n-1], Ex_date]
+{col 6}{txt}Enter on or after: {res}time E_date
+{col 6}{txt}Exit on or before: {res}failure
+{col 6}{txt}Time for analysis: {res}time/365
+
+{txt}{hline 74}
+{res}      1,383{txt}  total observations
+{res}         11{txt}  observations end on or before {bf:enter()}
+{hline 74}
+{res}      1,372{txt}  observations remaining, representing
+{res}      1,372{txt}  subjects
+{res}        196{txt}  failures in single-failure-per-subject data
+{res}    446.249{txt}  total analysis time at risk and under observation
+                                                At risk from t = {res}        0
+                                     {txt}Earliest observed entry t = {res} 58.36712
+                                          {txt}Last observed exit t = {res} 58.86849
+{txt}
+{com}. strate
+
+{col 10}{txt}Failure {bf:_d}: {res}Event_CM
+{col 4}{txt}Analysis time {bf:_t}: {res}Ex_date/365
+{col 3}{txt}Enter on or after: {res}time E_date
+{col 9}{txt}ID variable: {res}AID
+
+{txt}Estimated failure rates
+Number of records = {res}1372
+{txt}
+  {c TLC}{hline 5}{c -}{hline 10}{c -}{hline 9}{c -}{hline 9}{c -}{hline 9}{c TRC}
+  {c |} {res}  D          Y      Rate     Lower     Upper {txt}{c |}
+  {c LT}{hline 5}{c -}{hline 10}{c -}{hline 9}{c -}{hline 9}{c -}{hline 9}{c RT}
+  {c |} {res}196   446.2493   0.43922   0.38184   0.50522 {txt}{c |}
+  {c BLC}{hline 5}{c -}{hline 10}{c -}{hline 9}{c -}{hline 9}{c -}{hline 9}{c BRC}
+   Notes: Rate = D/Y = failures/person-time.
+          Lower and Upper are bounds of 95% confidence intervals.
+
+
+{com}. strate FID
+
+{col 10}{txt}Failure {bf:_d}: {res}Event_CM
+{col 4}{txt}Analysis time {bf:_t}: {res}Ex_date/365
+{col 3}{txt}Enter on or after: {res}time E_date
+{col 9}{txt}ID variable: {res}AID
+
+{txt}Estimated failure rates
+Number of records = {res}1372
+{txt}
+  {c TLC}{hline 5}{c -}{hline 4}{c -}{hline 10}{c -}{hline 11}{c -}{hline 11}{c -}{hline 11}{c TRC}
+  {c |} {res}FID    D          Y        Rate       Lower       Upper {txt}{c |}
+  {c LT}{hline 5}{c -}{hline 4}{c -}{hline 10}{c -}{hline 11}{c -}{hline 11}{c -}{hline 11}{c RT}
+  {c |} {res}  1    3     7.7808   0.3855634   0.1243524     1.2e+00 {txt}{c |}
+  {c |} {res}  2    4    15.6493   0.2556022   0.0959321   0.6810287 {txt}{c |}
+  {c |} {res}  3    0    14.0658     0.0e+00           .           . {txt}{c |}
+  {c |} {res}  4   18    36.0959   0.4986717   0.3141844   0.7914890 {txt}{c |}
+  {c |} {res}  5   15    14.4877     1.0e+00   0.6241851     1.7e+00 {txt}{c |}
+  {c LT}{hline 5}{c -}{hline 4}{c -}{hline 10}{c -}{hline 11}{c -}{hline 11}{c -}{hline 11}{c RT}
+  {c |} {res}  6    1     7.9534   0.1257320   0.0177110   0.8925805 {txt}{c |}
+  {c |} {res}  7    3    12.1178   0.2475695   0.0798465   0.7676065 {txt}{c |}
+  {c |} {res}  8    5     5.4795   0.9125000   0.3798079     2.2e+00 {txt}{c |}
+  {c |} {res}  9    4     9.2849   0.4308055   0.1616890     1.1e+00 {txt}{c |}
+  {c |} {res} 10    7    10.5014   0.6665797   0.3177812     1.4e+00 {txt}{c |}
+  {c LT}{hline 5}{c -}{hline 4}{c -}{hline 10}{c -}{hline 11}{c -}{hline 11}{c -}{hline 11}{c RT}
+  {c |} {res} 11    3     7.1863   0.4174609   0.1346401     1.3e+00 {txt}{c |}
+  {c |} {res} 12    7     9.0767   0.7712043   0.3676593     1.6e+00 {txt}{c |}
+  {c |} {res} 13    5     9.5918   0.5212796   0.2169711     1.3e+00 {txt}{c |}
+  {c |} {res} 14    3    12.4658   0.2406593   0.0776178   0.7461810 {txt}{c |}
+  {c |} {res} 15   11    25.5726   0.4301478   0.2382159   0.7767203 {txt}{c |}
+  {c LT}{hline 5}{c -}{hline 4}{c -}{hline 10}{c -}{hline 11}{c -}{hline 11}{c -}{hline 11}{c RT}
+  {c |} {res} 16    5    18.5233   0.2699305   0.1123526   0.6485162 {txt}{c |}
+  {c |} {res} 17    4    12.7945   0.3126338   0.1173371   0.8329842 {txt}{c |}
+  {c |} {res} 18    7    11.8411   0.5911615   0.2818267     1.2e+00 {txt}{c |}
+  {c |} {res} 19    2     6.6658   0.3000411   0.0750396     1.2e+00 {txt}{c |}
+  {c |} {res} 20   11    40.4000   0.2722772   0.1507872   0.4916525 {txt}{c |}
+  {c LT}{hline 5}{c -}{hline 4}{c -}{hline 10}{c -}{hline 11}{c -}{hline 11}{c -}{hline 11}{c RT}
+  {c |} {res} 21    4    10.2329   0.3908969   0.1467106     1.0e+00 {txt}{c |}
+  {c |} {res} 22   73   116.5123   0.6265431   0.4981101   0.7880914 {txt}{c |}
+  {c |} {res} 23    1    21.1397   0.0473043   0.0066634   0.3358166 {txt}{c |}
+  {c |} {res} 24    0    10.8301     0.0e+00           .           . {txt}{c |}
+  {c BLC}{hline 5}{c -}{hline 4}{c -}{hline 10}{c -}{hline 11}{c -}{hline 11}{c -}{hline 11}{c BRC}
+   Notes: Rate = D/Y = failures/person-time.
+          Lower and Upper are bounds of 95% confidence intervals.
+
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. stset Follow_up, failure(Event_CM==1)
+
+{txt}Survival-time data settings
+
+{col 10}Failure event: {res}Event_CM==1
+{col 1}{txt}Observed time interval: {res}(0, Follow_up]
+{col 6}{txt}Exit on or before: {res}failure
+
+{txt}{hline 74}
+{res}      1,383{txt}  total observations
+{res}         11{txt}  observations end on or before {bf:enter()}
+{hline 74}
+{res}      1,372{txt}  observations remaining, representing
+{res}        196{txt}  failures in single-record/single-failure data
+{res}    162,860{txt}  total analysis time at risk and under observation
+                                                At risk from t = {res}        0
+                                     {txt}Earliest observed entry t = {res}        0
+                                          {txt}Last observed exit t = {res}      182
+{txt}
+{com}. stset Follow_up, failure(Event_CM==1) scale(365)
+
+{txt}Survival-time data settings
+
+{col 10}Failure event: {res}Event_CM==1
+{col 1}{txt}Observed time interval: {res}(0, Follow_up]
+{col 6}{txt}Exit on or before: {res}failure
+{col 6}{txt}Time for analysis: {res}time/365
+
+{txt}{hline 74}
+{res}      1,383{txt}  total observations
+{res}         11{txt}  observations end on or before {bf:enter()}
+{hline 74}
+{res}      1,372{txt}  observations remaining, representing
+{res}        196{txt}  failures in single-record/single-failure data
+{res}    446.192{txt}  total analysis time at risk and under observation
+                                                At risk from t = {res}        0
+                                     {txt}Earliest observed entry t = {res}        0
+                                          {txt}Last observed exit t = {res} .4986301
+{txt}
+{com}. sort AID
+{txt}
+{com}. list in 1/5
+
+     {txt}{c TLC}{hline 5}{c TT}{hline 5}{c TT}{hline 10}{c TT}{hline 7}{c TT}{hline 12}{c TT}{hline 8}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 5}{c TT}{hline 8}{c TT}{hline 9}{c TT}{hline 10}{c TT}{hline 8}{c TT}{hline 5}{c TRC}
+  1. {c |} FID {c |} AID {c |}   E_date {c |} E_age {c |}    Ex_date {c |} Ex_age {c |} Follow~p {c |} Event_CM {c |} CMG1 {c |} CMG2 {c |} CMG3 {c |} CM_grade {c |} Event_~c {c |} BCS {c |} Parity {c |} Stage_l {c |} Milk_y_l {c |} Part_d {c |} _st {c |}
+     {c |} {res}  1 {txt}{c |} {res}  1 {txt}{c |} {res}5/1/2018 {txt}{c |} {res} 1460 {txt}{c |} {res}10/30/2018 {txt}{c |} {res}  1642 {txt}{c |} {res}     182 {txt}{c |} {res}       0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}       . {txt}{c |} {res}         {txt}{c |} {res}  3 {txt}{c |} {res}     2 {txt}{c |} {res}      1 {txt}{c |} {res}      30 {txt}{c |} {res}    30 {txt}{c |} {res}  1 {txt}{c |}
+     {c LT}{hline 5}{c BT}{hline 5}{c BT}{hline 10}{c BT}{hline 7}{c BT}{hline 12}{c BT}{hline 8}{c +}{hline 10}{c BT}{hline 10}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 10}{c BT}{hline 6}{c TT}{hline 3}{c BT}{hline 5}{c BT}{hline 8}{c BT}{hline 9}{c BT}{hline 10}{c BT}{hline 8}{c BT}{hline 5}{c RT}
+     {c |}                         _d                         {c |}                                _t                          {c |}                         _t0                          {c |}
+     {c |}                         {res} 0                         {txt}{c |}                         {res}.49863014                          {txt}{c |}                         {res}  0                          {txt}{c |}
+     {c BLC}{hline 52}{c BT}{hline 60}{c BT}{hline 54}{c BRC}
+
+     {c TLC}{hline 5}{c TT}{hline 5}{c TT}{hline 10}{c TT}{hline 7}{c TT}{hline 12}{c TT}{hline 8}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 5}{c TT}{hline 8}{c TT}{hline 9}{c TT}{hline 10}{c TT}{hline 8}{c TT}{hline 5}{c TRC}
+  2. {c |} FID {c |} AID {c |}   E_date {c |} E_age {c |}    Ex_date {c |} Ex_age {c |} Follow~p {c |} Event_CM {c |} CMG1 {c |} CMG2 {c |} CMG3 {c |} CM_grade {c |} Event_~c {c |} BCS {c |} Parity {c |} Stage_l {c |} Milk_y_l {c |} Part_d {c |} _st {c |}
+     {c |} {res}  1 {txt}{c |} {res}  2 {txt}{c |} {res}5/1/2018 {txt}{c |} {res} 2920 {txt}{c |} {res}10/30/2018 {txt}{c |} {res}  3102 {txt}{c |} {res}     182 {txt}{c |} {res}       0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}       . {txt}{c |} {res}         {txt}{c |} {res}  4 {txt}{c |} {res}     4 {txt}{c |} {res}      1 {txt}{c |} {res}      45 {txt}{c |} {res}    60 {txt}{c |} {res}  1 {txt}{c |}
+     {c LT}{hline 5}{c BT}{hline 5}{c BT}{hline 10}{c BT}{hline 7}{c BT}{hline 12}{c BT}{hline 8}{c +}{hline 10}{c BT}{hline 10}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 10}{c BT}{hline 6}{c TT}{hline 3}{c BT}{hline 5}{c BT}{hline 8}{c BT}{hline 9}{c BT}{hline 10}{c BT}{hline 8}{c BT}{hline 5}{c RT}
+     {c |}                         _d                         {c |}                                _t                          {c |}                         _t0                          {c |}
+     {c |}                         {res} 0                         {txt}{c |}                         {res}.49863014                          {txt}{c |}                         {res}  0                          {txt}{c |}
+     {c BLC}{hline 52}{c BT}{hline 60}{c BT}{hline 54}{c BRC}
+
+     {c TLC}{hline 5}{c TT}{hline 5}{c TT}{hline 10}{c TT}{hline 7}{c TT}{hline 12}{c TT}{hline 8}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 5}{c TT}{hline 8}{c TT}{hline 9}{c TT}{hline 10}{c TT}{hline 8}{c TT}{hline 5}{c TRC}
+  3. {c |} FID {c |} AID {c |}   E_date {c |} E_age {c |}    Ex_date {c |} Ex_age {c |} Follow~p {c |} Event_CM {c |} CMG1 {c |} CMG2 {c |} CMG3 {c |} CM_grade {c |} Event_~c {c |} BCS {c |} Parity {c |} Stage_l {c |} Milk_y_l {c |} Part_d {c |} _st {c |}
+     {c |} {res}  1 {txt}{c |} {res}  3 {txt}{c |} {res}5/1/2018 {txt}{c |} {res} 1460 {txt}{c |} {res}10/30/2018 {txt}{c |} {res}  1642 {txt}{c |} {res}     182 {txt}{c |} {res}       0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}       . {txt}{c |} {res}         {txt}{c |} {res}3.5 {txt}{c |} {res}     2 {txt}{c |} {res}      1 {txt}{c |} {res}      30 {txt}{c |} {res}    60 {txt}{c |} {res}  1 {txt}{c |}
+     {c LT}{hline 5}{c BT}{hline 5}{c BT}{hline 10}{c BT}{hline 7}{c BT}{hline 12}{c BT}{hline 8}{c +}{hline 10}{c BT}{hline 10}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 10}{c BT}{hline 6}{c TT}{hline 3}{c BT}{hline 5}{c BT}{hline 8}{c BT}{hline 9}{c BT}{hline 10}{c BT}{hline 8}{c BT}{hline 5}{c RT}
+     {c |}                         _d                         {c |}                                _t                          {c |}                         _t0                          {c |}
+     {c |}                         {res} 0                         {txt}{c |}                         {res}.49863014                          {txt}{c |}                         {res}  0                          {txt}{c |}
+     {c BLC}{hline 52}{c BT}{hline 60}{c BT}{hline 54}{c BRC}
+
+     {c TLC}{hline 5}{c TT}{hline 5}{c TT}{hline 10}{c TT}{hline 7}{c TT}{hline 12}{c TT}{hline 8}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 5}{c TT}{hline 8}{c TT}{hline 9}{c TT}{hline 10}{c TT}{hline 8}{c TT}{hline 5}{c TRC}
+  4. {c |} FID {c |} AID {c |}   E_date {c |} E_age {c |}    Ex_date {c |} Ex_age {c |} Follow~p {c |} Event_CM {c |} CMG1 {c |} CMG2 {c |} CMG3 {c |} CM_grade {c |} Event_~c {c |} BCS {c |} Parity {c |} Stage_l {c |} Milk_y_l {c |} Part_d {c |} _st {c |}
+     {c |} {res}  1 {txt}{c |} {res}  4 {txt}{c |} {res}5/1/2018 {txt}{c |} {res} 1460 {txt}{c |} {res}10/30/2018 {txt}{c |} {res}  1642 {txt}{c |} {res}     182 {txt}{c |} {res}       0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}       . {txt}{c |} {res}         {txt}{c |} {res}3.5 {txt}{c |} {res}     2 {txt}{c |} {res}      1 {txt}{c |} {res}      25 {txt}{c |} {res}    60 {txt}{c |} {res}  1 {txt}{c |}
+     {c LT}{hline 5}{c BT}{hline 5}{c BT}{hline 10}{c BT}{hline 7}{c BT}{hline 12}{c BT}{hline 8}{c +}{hline 10}{c BT}{hline 10}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 10}{c BT}{hline 6}{c TT}{hline 3}{c BT}{hline 5}{c BT}{hline 8}{c BT}{hline 9}{c BT}{hline 10}{c BT}{hline 8}{c BT}{hline 5}{c RT}
+     {c |}                         _d                         {c |}                                _t                          {c |}                         _t0                          {c |}
+     {c |}                         {res} 0                         {txt}{c |}                         {res}.49863014                          {txt}{c |}                         {res}  0                          {txt}{c |}
+     {c BLC}{hline 52}{c BT}{hline 60}{c BT}{hline 54}{c BRC}
+
+     {c TLC}{hline 5}{c TT}{hline 5}{c TT}{hline 10}{c TT}{hline 7}{c TT}{hline 12}{c TT}{hline 8}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 6}{c TT}{hline 10}{c TT}{hline 10}{c TT}{hline 5}{c TT}{hline 8}{c TT}{hline 9}{c TT}{hline 10}{c TT}{hline 8}{c TT}{hline 5}{c TRC}
+  5. {c |} FID {c |} AID {c |}   E_date {c |} E_age {c |}    Ex_date {c |} Ex_age {c |} Follow~p {c |} Event_CM {c |} CMG1 {c |} CMG2 {c |} CMG3 {c |} CM_grade {c |} Event_~c {c |} BCS {c |} Parity {c |} Stage_l {c |} Milk_y_l {c |} Part_d {c |} _st {c |}
+     {c |} {res}  1 {txt}{c |} {res}  5 {txt}{c |} {res}5/1/2018 {txt}{c |} {res} 1460 {txt}{c |} {res}10/30/2018 {txt}{c |} {res}  1642 {txt}{c |} {res}     182 {txt}{c |} {res}       0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}   0 {txt}{c |} {res}       . {txt}{c |} {res}         {txt}{c |} {res}  3 {txt}{c |} {res}     2 {txt}{c |} {res}      1 {txt}{c |} {res}      25 {txt}{c |} {res}    60 {txt}{c |} {res}  1 {txt}{c |}
+     {c LT}{hline 5}{c BT}{hline 5}{c BT}{hline 10}{c BT}{hline 7}{c BT}{hline 12}{c BT}{hline 8}{c +}{hline 10}{c BT}{hline 10}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 6}{c BT}{hline 10}{c BT}{hline 6}{c TT}{hline 3}{c BT}{hline 5}{c BT}{hline 8}{c BT}{hline 9}{c BT}{hline 10}{c BT}{hline 8}{c BT}{hline 5}{c RT}
+     {c |}                         _d                         {c |}                                _t                          {c |}                         _t0                          {c |}
+     {c |}                         {res} 0                         {txt}{c |}                         {res}.49863014                          {txt}{c |}                         {res}  0                          {txt}{c |}
+     {c BLC}{hline 52}{c BT}{hline 60}{c BT}{hline 54}{c BRC}
+
+{com}. stdescribe
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+
+{txt}{col 36}{c LT}{hline 14} Per subject {hline 14}{c RT}
+Category{col 28}Total{col 41}Mean{col 54}Min{col 62}Median{col 76}Max
+{hline 78}
+Number of subjects    {res}      1372   
+{txt}Number of records     {res}      1372           1           1          1          1
+
+{txt}Entry time (first)                 {res}        0           0          0          0
+{txt}Exit time (final)                  {res} .3252127    .0027397   .3479452   .4986301
+
+{txt}Subjects with gap     {res}         0   
+{txt}Time on gap           {res}         0   
+{txt}Time at risk          {res} 446.19178    .3252127    .0027397   .3479452   .4986301
+
+{txt}Failures              {res}       196    .1428571           0          0          1
+{txt}{hline 78}
+
+{com}. stsum
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+
+{txt}{col 10}{c |}{col 26}Incidence{col 40}Number of{col 52}{c LT}{hline 6} Survival time {hline 5}{c RT}
+        {col 10}{c |} Time at risk{col 31}rate{col 41}subjects{col 57}25%{col 67}50%{col 77}75%
+{hline 9}{c +}{hline 69}
+   Total {c |} {res} 446.1917808    .439273{col 40}     1372          .         .         .
+{txt}
+{com}. stvary
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+
+{txt}{col 16}Subjects for whom the variable is
+{col 51}never{col 60}always{col 67}sometimes
+    Variable {c |}  constant{col 29}varying{col 46}   missing   missing   missing
+{hline 13}{c +}{hline 61}
+         FID {c |}  {res}    1372          0{col 47}     1372         0         0
+         {txt}AID {c |}  {res}    1372          0{col 47}     1372         0         0
+      {txt}E_date {c |}  {res}    1372          0{col 47}     1372         0         0
+       {txt}E_age {c |}  {res}    1372          0{col 47}     1372         0         0
+     {txt}Ex_date {c |}  {res}    1372          0{col 47}     1372         0         0
+      {txt}Ex_age {c |}  {res}    1372          0{col 47}     1372         0         0
+        {txt}CMG1 {c |}  {res}    1372          0{col 47}     1372         0         0
+        {txt}CMG2 {c |}  {res}    1372          0{col 47}     1372         0         0
+        {txt}CMG3 {c |}  {res}    1372          0{col 47}     1372         0         0
+    {txt}CM_grade {c |}  {res}     196          0{col 47}      196      1176         0
+{txt}Event_dyna~c {c |}  {res}     769          0{col 47}      769       603         0
+         {txt}BCS {c |}  {res}    1372          0{col 47}     1372         0         0
+      {txt}Parity {c |}  {res}    1372          0{col 47}     1372         0         0
+     {txt}Stage_l {c |}  {res}    1372          0{col 47}     1372         0         0
+    {txt}Milk_y_l {c |}  {res}    1372          0{col 47}     1372         0         0
+      {txt}Part_d {c |}  {res}    1372          0{col 47}     1372         0         0
+{txt}
+{com}. sts test Stage_l, logrank strata(FID) detail
+{txt}note: 2 strata omitted because of no failures.
+
+{col 9}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+
+{txt}Equality of survivor functions
+Stratified log-rank test
+Strata: {res}FID
+
+{txt}->{res} FID = 1
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         2           2.15
+      {txt}2 {c |}{res}         1           0.25
+      {txt}3 {c |}{res}         0           0.60
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         3           3.00
+
+                  {txt}chi2(2) =   {res}2.91
+                  {txt}Pr>chi2 = {res}0.2334
+
+{txt}->{res} FID = 2
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         2           0.99
+      {txt}2 {c |}{res}         0           1.49
+      {txt}3 {c |}{res}         2           1.52
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         4           4.00
+
+                  {txt}chi2(2) =   {res}2.78
+                  {txt}Pr>chi2 = {res}0.2491
+
+{txt}->{res} FID = 3
+
+{txt}(no test possible because there are no failures)
+
+->{res} FID = 4
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         8           7.94
+      {txt}2 {c |}{res}         5           6.65
+      {txt}3 {c |}{res}         5           3.41
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}        18          18.00
+
+                  {txt}chi2(2) =   {res}1.20
+                  {txt}Pr>chi2 = {res}0.5478
+
+{txt}->{res} FID = 5
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         9           9.40
+      {txt}2 {c |}{res}         2           2.57
+      {txt}3 {c |}{res}         4           3.03
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}        15          15.00
+
+                  {txt}chi2(2) =   {res}0.46
+                  {txt}Pr>chi2 = {res}0.7960
+
+{txt}->{res} FID = 6
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         0           0.57
+      {txt}2 {c |}{res}         0           0.21
+      {txt}3 {c |}{res}         1           0.21
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         1           1.00
+
+                  {txt}chi2(2) =   {res}3.67
+                  {txt}Pr>chi2 = {res}0.1599
+
+{txt}->{res} FID = 7
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         0           1.64
+      {txt}2 {c |}{res}         1           0.67
+      {txt}3 {c |}{res}         2           0.69
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         3           3.00
+
+                  {txt}chi2(2) =   {res}4.31
+                  {txt}Pr>chi2 = {res}0.1160
+
+{txt}->{res} FID = 8
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         3           2.73
+      {txt}2 {c |}{res}         1           1.36
+      {txt}3 {c |}{res}         1           0.91
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         5           5.00
+
+                  {txt}chi2(2) =   {res}0.14
+                  {txt}Pr>chi2 = {res}0.9336
+
+{txt}->{res} FID = 9
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         3           1.31
+      {txt}2 {c |}{res}         0           1.20
+      {txt}3 {c |}{res}         1           1.49
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         4           4.00
+
+                  {txt}chi2(2) =   {res}3.62
+                  {txt}Pr>chi2 = {res}0.1636
+
+{txt}->{res} FID = 10
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         4           3.89
+      {txt}2 {c |}{res}         2           1.58
+      {txt}3 {c |}{res}         1           1.53
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         7           7.00
+
+                  {txt}chi2(2) =   {res}0.30
+                  {txt}Pr>chi2 = {res}0.8598
+
+{txt}->{res} FID = 11
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         1           1.61
+      {txt}2 {c |}{res}         2           1.02
+      {txt}3 {c |}{res}         0           0.37
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         3           3.00
+
+                  {txt}chi2(2) =   {res}1.75
+                  {txt}Pr>chi2 = {res}0.4166
+
+{txt}->{res} FID = 12
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         3           1.78
+      {txt}2 {c |}{res}         0           1.19
+      {txt}3 {c |}{res}         4           4.03
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         7           7.00
+
+                  {txt}chi2(2) =   {res}2.06
+                  {txt}Pr>chi2 = {res}0.3566
+
+{txt}->{res} FID = 13
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         2           1.51
+      {txt}2 {c |}{res}         2           1.77
+      {txt}3 {c |}{res}         1           1.71
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         5           5.00
+
+                  {txt}chi2(2) =   {res}0.50
+                  {txt}Pr>chi2 = {res}0.7791
+
+{txt}->{res} FID = 14
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         2           1.97
+      {txt}2 {c |}{res}         0           0.53
+      {txt}3 {c |}{res}         1           0.50
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         3           3.00
+
+                  {txt}chi2(2) =   {res}1.06
+                  {txt}Pr>chi2 = {res}0.5888
+
+{txt}->{res} FID = 15
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         7           5.62
+      {txt}2 {c |}{res}         1           2.75
+      {txt}3 {c |}{res}         3           2.63
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}        11          11.00
+
+                  {txt}chi2(2) =   {res}1.51
+                  {txt}Pr>chi2 = {res}0.4703
+
+{txt}->{res} FID = 16
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         5           3.25
+      {txt}3 {c |}{res}         0           1.75
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         5           5.00
+
+                  {txt}chi2(1) =   {res}2.73
+                  {txt}Pr>chi2 = {res}0.0986
+
+{txt}->{res} FID = 17
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         1           1.61
+      {txt}2 {c |}{res}         3           1.06
+      {txt}3 {c |}{res}         0           1.33
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         4           4.00
+
+                  {txt}chi2(2) =   {res}5.16
+                  {txt}Pr>chi2 = {res}0.0759
+
+{txt}->{res} FID = 18
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         5           5.03
+      {txt}2 {c |}{res}         0           1.09
+      {txt}3 {c |}{res}         2           0.88
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         7           7.00
+
+                  {txt}chi2(2) =   {res}2.55
+                  {txt}Pr>chi2 = {res}0.2789
+
+{txt}->{res} FID = 19
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         0           1.30
+      {txt}2 {c |}{res}         2           0.50
+      {txt}3 {c |}{res}         0           0.20
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         2           2.00
+
+                  {txt}chi2(2) =   {res}6.33
+                  {txt}Pr>chi2 = {res}0.0421
+
+{txt}->{res} FID = 20
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         7           6.06
+      {txt}2 {c |}{res}         2           2.71
+      {txt}3 {c |}{res}         2           2.22
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}        11          11.00
+
+                  {txt}chi2(2) =   {res}0.36
+                  {txt}Pr>chi2 = {res}0.8364
+
+{txt}->{res} FID = 21
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         3           1.73
+      {txt}2 {c |}{res}         0           1.42
+      {txt}3 {c |}{res}         1           0.85
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         4           4.00
+
+                  {txt}chi2(2) =   {res}2.52
+                  {txt}Pr>chi2 = {res}0.2839
+
+{txt}->{res} FID = 22
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}        53          34.30
+      {txt}2 {c |}{res}        13          14.85
+      {txt}3 {c |}{res}         7          23.85
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}        73          73.00
+
+                  {txt}chi2(2) =  {res}23.28
+                  {txt}Pr>chi2 = {res}0.0000
+
+{txt}->{res} FID = 23
+
+{txt}{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}         1           0.33
+      {txt}2 {c |}{res}         0           0.21
+      {txt}3 {c |}{res}         0           0.46
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}         1           1.00
+
+                  {txt}chi2(2) =   {res}2.00
+                  {txt}Pr>chi2 = {res}0.3679
+
+{txt}->{res} FID = 24
+
+{txt}(no test possible because there are no failures)
+
+-> Total
+
+{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events*
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}       121          96.73
+      {txt}2 {c |}{res}        37          45.09
+      {txt}3 {c |}{res}        38          54.18
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}       196         196.00
+
+{txt}* aggregated over stratum-specific results
+
+                  chi2(2) =  {res}13.40
+                  {txt}Pr>chi2 = {res}0.0012
+{txt}
+{com}. sts list, by( Stage_l ) at(5(5)40)
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+
+{txt}Kaplan–Meier survivor function
+By variable: {res}Stage_l
+
+{txt}{col 15}Beg.{col 32}Survivor{col 46}Std.
+    Time     total     Fail{col 32}function     error     [95% conf. int.]
+{hline 70}
+{res:Stage_l}={res:1} 
+       5  {res}      25      121           .         .          .         .
+{txt}      10  {res}      25        0           .         .          .         .
+{txt}      15  {res}      25        0           .         .          .         .
+{txt}      20  {res}      25        0           .         .          .         .
+{txt}      25  {res}      25        0           .         .          .         .
+{txt}      30  {res}      25        0           .         .          .         .
+{txt}      35  {res}      25        0           .         .          .         .
+{txt}      40  {res}      25        0           .         .          .         .
+{txt}{res:Stage_l}={res:2} 
+       5  {res}      21       37           .         .          .         .
+{txt}      10  {res}      21        0           .         .          .         .
+{txt}      15  {res}      21        0           .         .          .         .
+{txt}      20  {res}      21        0           .         .          .         .
+{txt}      25  {res}      21        0           .         .          .         .
+{txt}      30  {res}      21        0           .         .          .         .
+{txt}      35  {res}      21        0           .         .          .         .
+{txt}      40  {res}      21        0           .         .          .         .
+{txt}{res:Stage_l}={res:3} 
+       5  {res}       9       38           .         .          .         .
+{txt}      10  {res}       9        0           .         .          .         .
+{txt}      15  {res}       9        0           .         .          .         .
+{txt}      20  {res}       9        0           .         .          .         .
+{txt}      25  {res}       9        0           .         .          .         .
+{txt}      30  {res}       9        0           .         .          .         .
+{txt}      35  {res}       9        0           .         .          .         .
+{txt}      40  {res}       9        0           .         .          .         .
+{txt}{hline 70}
+{p 0 6 2 76}
+Note: Survivor function is calculated over full data and evaluated at
+indicated times; it is not calculated from aggregates shown at left.
+{p_end}
+
+{com}. sts test Stage_l, wilcoxon detail
+{txt}note: option {bf:detail} relevant only in combination with option {bf:strata()}.
+
+{col 9}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+
+{txt}Equality of survivor functions
+Wilcoxon{ch_endash}Breslow{ch_endash}Gehan test
+
+{col 8} {c |}  Observed       Expected       Sum of
+Stage_l {c |}    events         events        ranks
+{hline 8}{c +}{hline 38}
+      1 {c |}{res}       121          97.78        26527
+      {txt}2 {c |}{res}        37          46.08       -11294
+      {txt}3 {c |}{res}        38          52.14       -15233
+{txt}{hline 8}{c +}{hline 38}
+  Total {c |}{res}       196         196.00            0
+
+                               {txt}chi2(2) =  {res}12.43
+                               {txt}Pr>chi2 = {res}0.0020
+{txt}
+{com}. sts test Stage_l, logrank detail
+{txt}note: option {bf:detail} relevant only in combination with option {bf:strata()}.
+
+{col 9}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+
+{txt}Equality of survivor functions
+Log-rank test
+
+{col 8} {c |}  Observed       Expected
+Stage_l {c |}    events         events
+{hline 8}{c +}{hline 25}
+      1 {c |}{res}       121          97.78
+      {txt}2 {c |}{res}        37          46.08
+      {txt}3 {c |}{res}        38          52.14
+{txt}{hline 8}{c +}{hline 25}
+  Total {c |}{res}       196         196.00
+
+                  {txt}chi2(2) =  {res}11.24
+                  {txt}Pr>chi2 = {res}0.0036
+{txt}
+{com}. sts graph
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, ci
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, by( Stage_l ) ci
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, by( Stage_l )
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, by( Stage_l ) risktable
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, failure by( Stage_l ) risktable
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, cumhaz by( Stage_l )
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, hazard by( Stage_l )
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, hazard by( Stage_l ) ci
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, by( Stage_l ) risktable
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, failure by( Stage_l ) risktable
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, cumhaz by( Stage_l )
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, hazard by( Stage_l )
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts graph, hazard by( Stage_l ) ci
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+{txt}
+{com}. sts list
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+
+{txt}Kaplan–Meier survivor function
+
+{col 14}At{col 27}{col 34}Survivor{col 48}Std.
+  Time     risk   Fail   Lost  {col 34}function     error     [95% conf. int.]
+{hline 72}
+ .0027 {res}    1372      1      0      0.9993    0.0007     0.9948    0.9999
+{txt} .0055 {res}    1371      2      0      0.9978    0.0013     0.9932    0.9993
+{txt} .0082 {res}    1369      2      0      0.9964    0.0016     0.9913    0.9985
+{txt} .0137 {res}    1367      1      1      0.9956    0.0018     0.9903    0.9980
+{txt} .0164 {res}    1365      8      5      0.9898    0.0027     0.9828    0.9939
+{txt} .0192 {res}    1352      2      0      0.9883    0.0029     0.9810    0.9928
+{txt} .0274 {res}    1350      2      0      0.9869    0.0031     0.9792    0.9917
+{txt} .0301 {res}    1348      1      1      0.9861    0.0032     0.9783    0.9911
+{txt} .0329 {res}    1346      1      0      0.9854    0.0032     0.9775    0.9906
+{txt} .0356 {res}    1345      2      0      0.9839    0.0034     0.9757    0.9894
+{txt} .0411 {res}    1343      2      0      0.9825    0.0035     0.9740    0.9882
+{txt} .0493 {res}    1341      1      1      0.9817    0.0036     0.9731    0.9876
+{txt} .0521 {res}    1339      0      3      0.9817    0.0036     0.9731    0.9876
+{txt} .0548 {res}    1336      3      3      0.9795    0.0038     0.9705    0.9858
+{txt} .0575 {res}    1330      3      5      0.9773    0.0040     0.9679    0.9840
+{txt} .0603 {res}    1322      0      2      0.9773    0.0040     0.9679    0.9840
+{txt}  .063 {res}    1320      2      3      0.9758    0.0042     0.9662    0.9828
+{txt} .0658 {res}    1315      0      1      0.9758    0.0042     0.9662    0.9828
+{txt} .0685 {res}    1314      2      7      0.9744    0.0043     0.9645    0.9815
+{txt} .0712 {res}    1305      0      1      0.9744    0.0043     0.9645    0.9815
+{txt}  .074 {res}    1304      1      1      0.9736    0.0043     0.9636    0.9809
+{txt} .0767 {res}    1302      8     18      0.9676    0.0048     0.9567    0.9758
+{txt} .0795 {res}    1276      3      3      0.9654    0.0050     0.9541    0.9739
+{txt} .0822 {res}    1270      2      3      0.9638    0.0051     0.9524    0.9725
+{txt} .0849 {res}    1265      3      1      0.9615    0.0052     0.9498    0.9706
+{txt} .0877 {res}    1261      8      5      0.9554    0.0056     0.9430    0.9652
+{txt} .0904 {res}    1248      2      1      0.9539    0.0057     0.9413    0.9639
+{txt} .0932 {res}    1245      3      2      0.9516    0.0059     0.9387    0.9619
+{txt} .0959 {res}    1240      9     24      0.9447    0.0063     0.9310    0.9557
+{txt} .0986 {res}    1207      0      1      0.9447    0.0063     0.9310    0.9557
+{txt} .1014 {res}    1206      4      0      0.9416    0.0064     0.9276    0.9529
+{txt} .1041 {res}    1202      0      2      0.9416    0.0064     0.9276    0.9529
+{txt} .1068 {res}    1200      2      1      0.9400    0.0065     0.9259    0.9515
+{txt} .1096 {res}    1197      1      1      0.9392    0.0065     0.9250    0.9508
+{txt} .1123 {res}    1195      1      1      0.9384    0.0066     0.9241    0.9501
+{txt} .1178 {res}    1193      0      2      0.9384    0.0066     0.9241    0.9501
+{txt} .1205 {res}    1191      1      1      0.9376    0.0066     0.9233    0.9494
+{txt} .1233 {res}    1189      1      2      0.9369    0.0067     0.9224    0.9487
+{txt}  .126 {res}    1186      1     37      0.9361    0.0067     0.9215    0.9480
+{txt} .1288 {res}    1148      1      3      0.9353    0.0068     0.9206    0.9473
+{txt} .1315 {res}    1144      0      1      0.9353    0.0068     0.9206    0.9473
+{txt} .1342 {res}    1143      1      5      0.9344    0.0068     0.9197    0.9465
+{txt}  .137 {res}    1137      0      1      0.9344    0.0068     0.9197    0.9465
+{txt} .1397 {res}    1136      0      4      0.9344    0.0068     0.9197    0.9465
+{txt} .1425 {res}    1132      1     27      0.9336    0.0068     0.9188    0.9458
+{txt} .1452 {res}    1104      0      5      0.9336    0.0068     0.9188    0.9458
+{txt} .1507 {res}    1099      1      2      0.9328    0.0069     0.9179    0.9450
+{txt} .1534 {res}    1096      2      8      0.9311    0.0070     0.9160    0.9435
+{txt} .1562 {res}    1086      3     15      0.9285    0.0071     0.9131    0.9412
+{txt} .1589 {res}    1068      0      2      0.9285    0.0071     0.9131    0.9412
+{txt} .1616 {res}    1066      0      4      0.9285    0.0071     0.9131    0.9412
+{txt} .1644 {res}    1062      0      2      0.9285    0.0071     0.9131    0.9412
+{txt} .1671 {res}    1060      3      1      0.9259    0.0073     0.9102    0.9388
+{txt} .1699 {res}    1056      0      7      0.9259    0.0073     0.9102    0.9388
+{txt} .1726 {res}    1049     16     42      0.9117    0.0080     0.8948    0.9261
+{txt} .1753 {res}     991      9      6      0.9035    0.0084     0.8857    0.9186
+{txt} .1781 {res}     976      2      7      0.9016    0.0084     0.8837    0.9169
+{txt} .1836 {res}     967      4      1      0.8979    0.0086     0.8796    0.9135
+{txt} .1863 {res}     962      0      1      0.8979    0.0086     0.8796    0.9135
+{txt} .1918 {res}     961      0      1      0.8979    0.0086     0.8796    0.9135
+{txt} .1945 {res}     960      0      3      0.8979    0.0086     0.8796    0.9135
+{txt}    .2 {res}     957      0      1      0.8979    0.0086     0.8796    0.9135
+{txt} .2027 {res}     956      0      2      0.8979    0.0086     0.8796    0.9135
+{txt} .2082 {res}     954      1      0      0.8969    0.0086     0.8786    0.9126
+{txt}  .211 {res}     953      0      1      0.8969    0.0086     0.8786    0.9126
+{txt} .2137 {res}     952      0      1      0.8969    0.0086     0.8786    0.9126
+{txt} .2164 {res}     951      0      1      0.8969    0.0086     0.8786    0.9126
+{txt} .2192 {res}     950      0      3      0.8969    0.0086     0.8786    0.9126
+{txt} .2219 {res}     947      0      1      0.8969    0.0086     0.8786    0.9126
+{txt} .2247 {res}     946      1      2      0.8960    0.0087     0.8776    0.9118
+{txt} .2274 {res}     943      0      2      0.8960    0.0087     0.8776    0.9118
+{txt} .2301 {res}     941      0      4      0.8960    0.0087     0.8776    0.9118
+{txt} .2329 {res}     937      0      2      0.8960    0.0087     0.8776    0.9118
+{txt} .2356 {res}     935      2      6      0.8941    0.0088     0.8755    0.9100
+{txt} .2384 {res}     927      0      1      0.8941    0.0088     0.8755    0.9100
+{txt} .2411 {res}     926      2      4      0.8921    0.0089     0.8734    0.9083
+{txt} .2438 {res}     920      0      3      0.8921    0.0089     0.8734    0.9083
+{txt} .2466 {res}     917      2      3      0.8902    0.0090     0.8713    0.9065
+{txt} .2493 {res}     912      4     12      0.8863    0.0091     0.8670    0.9029
+{txt} .2521 {res}     896      6      1      0.8804    0.0094     0.8606    0.8975
+{txt} .2548 {res}     889      1      9      0.8794    0.0094     0.8595    0.8966
+{txt} .2575 {res}     879      0      5      0.8794    0.0094     0.8595    0.8966
+{txt} .2603 {res}     874      2      2      0.8773    0.0095     0.8574    0.8947
+{txt} .2685 {res}     870      0      8      0.8773    0.0095     0.8574    0.8947
+{txt} .2712 {res}     862      1      1      0.8763    0.0095     0.8563    0.8938
+{txt}  .274 {res}     860      1      0      0.8753    0.0096     0.8551    0.8928
+{txt} .2767 {res}     859      0      2      0.8753    0.0096     0.8551    0.8928
+{txt} .2795 {res}     857      0      2      0.8753    0.0096     0.8551    0.8928
+{txt} .2822 {res}     855      0      1      0.8753    0.0096     0.8551    0.8928
+{txt} .2849 {res}     854      0      2      0.8753    0.0096     0.8551    0.8928
+{txt} .2877 {res}     852      0      1      0.8753    0.0096     0.8551    0.8928
+{txt} .2904 {res}     851      0      1      0.8753    0.0096     0.8551    0.8928
+{txt} .2932 {res}     850      3      1      0.8722    0.0097     0.8518    0.8900
+{txt} .2959 {res}     846      0      1      0.8722    0.0097     0.8518    0.8900
+{txt} .2986 {res}     845      0      2      0.8722    0.0097     0.8518    0.8900
+{txt} .3014 {res}     843      1     30      0.8712    0.0098     0.8507    0.8891
+{txt} .3041 {res}     812      1      3      0.8701    0.0098     0.8495    0.8881
+{txt} .3068 {res}     808      0      2      0.8701    0.0098     0.8495    0.8881
+{txt} .3096 {res}     806      0      2      0.8701    0.0098     0.8495    0.8881
+{txt} .3123 {res}     804      1      3      0.8690    0.0099     0.8483    0.8871
+{txt} .3151 {res}     800      0      1      0.8690    0.0099     0.8483    0.8871
+{txt} .3178 {res}     799      0      1      0.8690    0.0099     0.8483    0.8871
+{txt} .3205 {res}     798      0      2      0.8690    0.0099     0.8483    0.8871
+{txt} .3233 {res}     796      1      2      0.8679    0.0099     0.8472    0.8861
+{txt}  .326 {res}     793      2     14      0.8658    0.0100     0.8448    0.8841
+{txt} .3288 {res}     777      0      4      0.8658    0.0100     0.8448    0.8841
+{txt} .3315 {res}     773      3     17      0.8624    0.0102     0.8411    0.8810
+{txt} .3342 {res}     753      2      3      0.8601    0.0103     0.8386    0.8789
+{txt}  .337 {res}     748      1      0      0.8590    0.0103     0.8374    0.8779
+{txt} .3397 {res}     747      0      2      0.8590    0.0103     0.8374    0.8779
+{txt} .3425 {res}     745      0      4      0.8590    0.0103     0.8374    0.8779
+{txt} .3452 {res}     741      3     34      0.8555    0.0105     0.8336    0.8747
+{txt} .3479 {res}     704     14     31      0.8385    0.0112     0.8151    0.8591
+{txt} .3534 {res}     659      1      1      0.8372    0.0112     0.8138    0.8579
+{txt} .3589 {res}     657      0      4      0.8372    0.0112     0.8138    0.8579
+{txt} .3616 {res}     653      0      2      0.8372    0.0112     0.8138    0.8579
+{txt} .3671 {res}     651      0      1      0.8372    0.0112     0.8138    0.8579
+{txt} .3753 {res}     650      0      8      0.8372    0.0112     0.8138    0.8579
+{txt} .3781 {res}     642      1     21      0.8359    0.0113     0.8123    0.8567
+{txt} .3808 {res}     620      0      2      0.8359    0.0113     0.8123    0.8567
+{txt} .3836 {res}     618      0      6      0.8359    0.0113     0.8123    0.8567
+{txt} .3863 {res}     612      0      2      0.8359    0.0113     0.8123    0.8567
+{txt}  .389 {res}     610      1      1      0.8345    0.0114     0.8108    0.8555
+{txt} .3945 {res}     608      0      2      0.8345    0.0114     0.8108    0.8555
+{txt} .3973 {res}     606      0      1      0.8345    0.0114     0.8108    0.8555
+{txt}    .4 {res}     605      0      3      0.8345    0.0114     0.8108    0.8555
+{txt} .4027 {res}     602      1      8      0.8331    0.0114     0.8093    0.8542
+{txt} .4055 {res}     593      0      1      0.8331    0.0114     0.8093    0.8542
+{txt} .4082 {res}     592      0      2      0.8331    0.0114     0.8093    0.8542
+{txt}  .411 {res}     590      0      3      0.8331    0.0114     0.8093    0.8542
+{txt} .4137 {res}     587      0      2      0.8331    0.0114     0.8093    0.8542
+{txt} .4164 {res}     585      0      2      0.8331    0.0114     0.8093    0.8542
+{txt} .4192 {res}     583      0      1      0.8331    0.0114     0.8093    0.8542
+{txt} .4219 {res}     582      1     18      0.8317    0.0115     0.8078    0.8529
+{txt} .4247 {res}     563      0      5      0.8317    0.0115     0.8078    0.8529
+{txt} .4274 {res}     558      0      2      0.8317    0.0115     0.8078    0.8529
+{txt} .4301 {res}     556      0      2      0.8317    0.0115     0.8078    0.8529
+{txt} .4329 {res}     554      3      4      0.8272    0.0117     0.8028    0.8489
+{txt} .4356 {res}     547      0      2      0.8272    0.0117     0.8028    0.8489
+{txt} .4384 {res}     545      0      2      0.8272    0.0117     0.8028    0.8489
+{txt} .4411 {res}     543      0      2      0.8272    0.0117     0.8028    0.8489
+{txt} .4438 {res}     541      0      1      0.8272    0.0117     0.8028    0.8489
+{txt} .4466 {res}     540      0      2      0.8272    0.0117     0.8028    0.8489
+{txt} .4493 {res}     538      0      4      0.8272    0.0117     0.8028    0.8489
+{txt} .4521 {res}     534      0      2      0.8272    0.0117     0.8028    0.8489
+{txt} .4548 {res}     532      0     12      0.8272    0.0117     0.8028    0.8489
+{txt} .4575 {res}     520      0      3      0.8272    0.0117     0.8028    0.8489
+{txt} .4603 {res}     517      0      2      0.8272    0.0117     0.8028    0.8489
+{txt}  .463 {res}     515      0      3      0.8272    0.0117     0.8028    0.8489
+{txt} .4658 {res}     512      0      1      0.8272    0.0117     0.8028    0.8489
+{txt} .4685 {res}     511      0     29      0.8272    0.0117     0.8028    0.8489
+{txt} .4712 {res}     482      0     32      0.8272    0.0117     0.8028    0.8489
+{txt}  .474 {res}     450      0    120      0.8272    0.0117     0.8028    0.8489
+{txt} .4767 {res}     330      0      7      0.8272    0.0117     0.8028    0.8489
+{txt} .4795 {res}     323      0     69      0.8272    0.0117     0.8028    0.8489
+{txt} .4822 {res}     254      0     36      0.8272    0.0117     0.8028    0.8489
+{txt} .4849 {res}     218      0      2      0.8272    0.0117     0.8028    0.8489
+{txt} .4877 {res}     216      5     60      0.8080    0.0142     0.7783    0.8342
+{txt} .4904 {res}     151      0     95      0.8080    0.0142     0.7783    0.8342
+{txt} .4959 {res}      56      0      1      0.8080    0.0142     0.7783    0.8342
+{txt} .4986 {res}      55      0     55      0.8080    0.0142     0.7783    0.8342
+{txt}{hline 72}
+
+{com}. sts list, at(0.1 0.2 0.3 0.5 0.6)
+
+{col 9}{txt}Failure {bf:_d}: {res}Event_CM==1
+{col 3}{txt}Analysis time {bf:_t}: {res}Follow_up/365
+
+{txt}Kaplan–Meier survivor function
+
+{col 15}Beg.{col 32}Survivor{col 46}Std.
+    Time     total     Fail{col 32}function     error     [95% conf. int.]
+{hline 70}
+      .1  {res}    1207       74      0.9447    0.0063     0.9310    0.9557
+{txt}      .2  {res}     957       54      0.8979    0.0086     0.8796    0.9135
+{txt}      .3  {res}     845       26      0.8722    0.0097     0.8518    0.8900
+{txt}      .5  {res}      55       42           .         .          .         .
+{txt}      .6  {res}      55        0           .         .          .         .
+{txt}{hline 70}
+{p 0 6 2 76}
+Note: Survivor function is calculated over full data and evaluated at
+indicated times; it is not calculated from aggregates shown at left.
+{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. tab BCS
+
+        {txt}BCS {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+       2.75 {c |}{res}         74        5.35        5.35
+{txt}          3 {c |}{res}        355       25.67       31.02
+{txt}       3.25 {c |}{res}        487       35.21       66.23
+{txt}        3.5 {c |}{res}        449       32.47       98.70
+{txt}       3.75 {c |}{res}          7        0.51       99.20
+{txt}          4 {c |}{res}         11        0.80      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+{txt}
+{com}. recode BCS min/3=1 3.1/3.25=2 3.26/max=3, gen(bcs)
+{txt}(1,383 differences between {bf:BCS} and {bf:bcs})
+
+{com}. tab bcs
+
+  {txt}RECODE of {c |}
+  BCS (BCS) {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          1 {c |}{res}        429       31.02       31.02
+{txt}          2 {c |}{res}        487       35.21       66.23
+{txt}          3 {c |}{res}        467       33.77      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. logistic Event_CM i.bcs
+{res}
+{txt}{col 1}Logistic regression{col 57}{lalign 13:Number of obs}{col 70} = {res}{ralign 6:1,383}
+{txt}{col 57}{lalign 13:LR chi2({res:2})}{col 70} = {res}{ralign 6:5.00}
+{txt}{col 57}{lalign 13:Prob > chi2}{col 70} = {res}{ralign 6:0.0820}
+{txt}{col 1}{lalign 14:Log likelihood}{col 15} = {res}{ralign 10:-576.08776}{txt}{col 57}{lalign 13:Pseudo R2}{col 70} = {res}{ralign 6:0.0043}
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Odds ratio{col 26}   Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}bcs {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} 1.306905{col 26}{space 2} .2559915{col 37}{space 1}    1.37{col 46}{space 3}0.172{col 54}{space 4} .8902544{col 67}{space 3} 1.918555
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} 1.532148{col 26}{space 2} .2960549{col 37}{space 1}    2.21{col 46}{space 3}0.027{col 54}{space 4} 1.049117{col 67}{space 3} 2.237573
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2} .1349206{col 26}{space 2} .0201269{col 37}{space 1}  -13.43{col 46}{space 3}0.000{col 54}{space 4} .1007163{col 67}{space 3} .1807411
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{p 0 6 2}Note: {bf:_cons} estimates baseline odds{txt}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}-578.5884{col 39}-576.0878{col 50}     3{col 58} 1158.176{col 69} 1173.872
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. glm Event_CM i.bcs, family(bernoulli) link(logit)
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-576.65784}  
+Iteration 1:{space 2}Log likelihood = {res:-576.08919}  
+Iteration 2:{space 2}Log likelihood = {res:-576.08776}  
+Iteration 3:{space 2}Log likelihood = {res:-576.08776}  
+{res}
+{txt}Generalized linear models{col 51}Number of obs{col 67}={col 69}{res}     1,383
+{txt}Optimization     : {res}ML{txt}{col 51}Residual df{col 67}={col 69}{res}     1,380
+{col 20}{txt}{col 51}Scale parameter{col 67}={col 70}{res}        1
+{txt}Deviance{col 18}={res}{col 20} 1152.175514{txt}{col 51}(1/df) Deviance{col 67}={res}{col 70} .8349098
+{txt}Pearson{col 18}={res}{col 20}        1383{txt}{col 51}(1/df) Pearson{col 67}={res}{col 70} 1.002174
+
+{txt}Variance function: {res}V(u) = {col 27}u*(1-u){col 51}{txt}[{res}Bernoulli{txt}]
+Link function    : {res}g(u) = {col 27}ln(u/(1-u)){col 51}{txt}[{res}Logit{txt}]
+
+{col 51}{help j_glmic##|_new:AIC}{col 67}={res}{col 70} .8374371
+{txt}Log likelihood{col 18}= {res}-576.0877569{txt}{col 51}{help j_glmic##|_new:BIC}{col 67}={res}{col 70}-8827.999
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 14}{c |}{col 26}      OIM
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}bcs {c |}
+{space 10}2  {c |}{col 14}{res}{space 2}  .267662{col 26}{space 2} .1958761{col 37}{space 1}    1.37{col 46}{space 3}0.172{col 54}{space 4} -.116248{col 67}{space 3} .6515721
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .4266705{col 26}{space 2} .1932287{col 37}{space 1}    2.21{col 46}{space 3}0.027{col 54}{space 4} .0479492{col 67}{space 3} .8053918
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.003069{col 26}{space 2} .1491756{col 37}{space 1}  -13.43{col 46}{space 3}0.000{col 54}{space 4}-2.295447{col 67}{space 3} -1.71069
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-576.0878{col 50}     3{col 58} 1158.176{col 69} 1173.872
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.bcs||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-576.65784}  
+Iteration 1:{space 2}Log likelihood = {res:-576.08919}  
+Iteration 2:{space 2}Log likelihood = {res:-576.08776}  
+Iteration 3:{space 2}Log likelihood = {res:-576.08776}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-575.14831}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-575.14831}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-572.04883}  
+Iteration 2:{space 2}Log likelihood = {res:-570.95494}  
+Iteration 3:{space 2}Log likelihood = {res: -570.7677}  
+Iteration 4:{space 2}Log likelihood = {res:-570.76614}  
+Iteration 5:{space 2}Log likelihood = {res:-570.76613}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}2{txt}){col 67}={res}{col 70}     4.97
+{txt}Log likelihood = {res}-570.76613{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0832
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}bcs {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .2869929{col 26}{space 2} .2007117{col 37}{space 1}    1.43{col 46}{space 3}0.153{col 54}{space 4}-.1063949{col 67}{space 3} .6803807
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .4470417{col 26}{space 2} .2008832{col 37}{space 1}    2.23{col 46}{space 3}0.026{col 54}{space 4} .0533179{col 67}{space 3} .8407656
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.199239{col 26}{space 2} .1960894{col 37}{space 1}  -11.22{col 46}{space 3}0.000{col 54}{space 4}-2.583567{col 67}{space 3}-1.814911
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2158469{col 26}{space 2} .1393916{col 54}{space 4} .0608764{col 67}{space 3}  .765319
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.64{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0006
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-570.7661{col 50}     4{col 58} 1149.532{col 69}  1170.46
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. tab Parity
+
+     {txt}Parity {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          1 {c |}{res}        364       26.32       26.32
+{txt}          2 {c |}{res}        354       25.60       51.92
+{txt}          3 {c |}{res}        279       20.17       72.09
+{txt}          4 {c |}{res}        214       15.47       87.56
+{txt}          5 {c |}{res}         96        6.94       94.50
+{txt}          6 {c |}{res}         42        3.04       97.54
+{txt}          7 {c |}{res}         17        1.23       98.77
+{txt}          8 {c |}{res}          6        0.43       99.20
+{txt}          9 {c |}{res}          5        0.36       99.57
+{txt}         10 {c |}{res}          5        0.36       99.93
+{txt}         12 {c |}{res}          1        0.07      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+{txt}
+{com}. recode Parity 5/max=5, gen(parity)
+{txt}(76 differences between {bf:Parity} and {bf:parity})
+
+{com}. tab parity
+
+  {txt}RECODE of {c |}
+     Parity {c |}
+   (Parity) {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          1 {c |}{res}        364       26.32       26.32
+{txt}          2 {c |}{res}        354       25.60       51.92
+{txt}          3 {c |}{res}        279       20.17       72.09
+{txt}          4 {c |}{res}        214       15.47       87.56
+{txt}          5 {c |}{res}        172       12.44      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. logistic Event_CM i.parity
+{res}
+{txt}{col 1}Logistic regression{col 57}{lalign 13:Number of obs}{col 70} = {res}{ralign 6:1,383}
+{txt}{col 57}{lalign 13:LR chi2({res:4})}{col 70} = {res}{ralign 6:1.19}
+{txt}{col 57}{lalign 13:Prob > chi2}{col 70} = {res}{ralign 6:0.8801}
+{txt}{col 1}{lalign 14:Log likelihood}{col 15} = {res}{ralign 10:-577.99436}{txt}{col 57}{lalign 13:Pseudo R2}{col 70} = {res}{ralign 6:0.0010}
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Odds ratio{col 26}   Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 6}parity {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} 1.056746{col 26}{space 2} .2250267{col 37}{space 1}    0.26{col 46}{space 3}0.795{col 54}{space 4} .6961664{col 67}{space 3} 1.604087
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .9676999{col 26}{space 2} .2233436{col 37}{space 1}   -0.14{col 46}{space 3}0.887{col 54}{space 4} .6155804{col 67}{space 3} 1.521236
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} 1.200022{col 26}{space 2} .2864027{col 37}{space 1}    0.76{col 46}{space 3}0.445{col 54}{space 4} .7516879{col 67}{space 3} 1.915759
+{txt}{space 10}5  {c |}{col 14}{res}{space 2} 1.193355{col 26}{space 2} .3053251{col 37}{space 1}    0.69{col 46}{space 3}0.490{col 54}{space 4} .7227466{col 67}{space 3} 1.970395
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2} .1629393{col 26}{space 2} .0246048{col 37}{space 1}  -12.02{col 46}{space 3}0.000{col 54}{space 4} .1211963{col 67}{space 3} .2190595
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{p 0 6 2}Note: {bf:_cons} estimates baseline odds{txt}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}-578.5884{col 39}-577.9944{col 50}     5{col 58} 1165.989{col 69} 1192.149
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. glm Event_CM i.parity, family(bernoulli) link(logit)
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-578.22568}  
+Iteration 1:{space 2}Log likelihood = {res:-577.99449}  
+Iteration 2:{space 2}Log likelihood = {res:-577.99436}  
+Iteration 3:{space 2}Log likelihood = {res:-577.99436}  
+{res}
+{txt}Generalized linear models{col 51}Number of obs{col 67}={col 69}{res}     1,383
+{txt}Optimization     : {res}ML{txt}{col 51}Residual df{col 67}={col 69}{res}     1,378
+{col 20}{txt}{col 51}Scale parameter{col 67}={col 70}{res}        1
+{txt}Deviance{col 18}={res}{col 20} 1155.988726{txt}{col 51}(1/df) Deviance{col 67}={res}{col 70} .8388888
+{txt}Pearson{col 18}={res}{col 20}        1383{txt}{col 51}(1/df) Pearson{col 67}={res}{col 70} 1.003628
+
+{txt}Variance function: {res}V(u) = {col 27}u*(1-u){col 51}{txt}[{res}Bernoulli{txt}]
+Link function    : {res}g(u) = {col 27}ln(u/(1-u)){col 51}{txt}[{res}Logit{txt}]
+
+{col 51}{help j_glmic##|_new:AIC}{col 67}={res}{col 70} .8430866
+{txt}Log likelihood{col 18}= {res} -577.994363{txt}{col 51}{help j_glmic##|_new:BIC}{col 67}={res}{col 70}-8809.722
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 14}{c |}{col 26}      OIM
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 6}parity {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .0551943{col 26}{space 2} .2129431{col 37}{space 1}    0.26{col 46}{space 3}0.795{col 54}{space 4}-.3621665{col 67}{space 3}  .472555
+{txt}{space 10}3  {c |}{col 14}{res}{space 2}-.0328332{col 26}{space 2} .2307984{col 37}{space 1}   -0.14{col 46}{space 3}0.887{col 54}{space 4}-.4851898{col 67}{space 3} .4195233
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .1823398{col 26}{space 2} .2386645{col 37}{space 1}    0.76{col 46}{space 3}0.445{col 54}{space 4} -.285434{col 67}{space 3} .6501137
+{txt}{space 10}5  {c |}{col 14}{res}{space 2} .1767688{col 26}{space 2} .2558544{col 37}{space 1}    0.69{col 46}{space 3}0.490{col 54}{space 4}-.3246966{col 67}{space 3} .6782341
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-1.814378{col 26}{space 2} .1510057{col 37}{space 1}  -12.02{col 46}{space 3}0.000{col 54}{space 4}-2.110343{col 67}{space 3}-1.518412
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-577.9944{col 50}     5{col 58} 1165.989{col 69} 1192.149
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.parity||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-578.22568}  
+Iteration 1:{space 2}Log likelihood = {res:-577.99449}  
+Iteration 2:{space 2}Log likelihood = {res:-577.99436}  
+Iteration 3:{space 2}Log likelihood = {res:-577.99436}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-577.83773}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-577.83773}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-574.64777}  
+Iteration 2:{space 2}Log likelihood = {res:-573.32086}  
+Iteration 3:{space 2}Log likelihood = {res:-572.86666}  
+Iteration 4:{space 2}Log likelihood = {res:-572.86154}  
+Iteration 5:{space 2}Log likelihood = {res:-572.86153}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}4{txt}){col 67}={res}{col 70}     0.93
+{txt}Log likelihood = {res}-572.86153{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.9207
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 6}parity {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .0776285{col 26}{space 2}  .217612{col 37}{space 1}    0.36{col 46}{space 3}0.721{col 54}{space 4}-.3488831{col 67}{space 3} .5041401
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .0799804{col 26}{space 2} .2395566{col 37}{space 1}    0.33{col 46}{space 3}0.738{col 54}{space 4}-.3895419{col 67}{space 3} .5495028
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .2335463{col 26}{space 2} .2454814{col 37}{space 1}    0.95{col 46}{space 3}0.341{col 54}{space 4}-.2475884{col 67}{space 3}  .714681
+{txt}{space 10}5  {c |}{col 14}{res}{space 2} .1131256{col 26}{space 2}  .262349{col 37}{space 1}    0.43{col 46}{space 3}0.666{col 54}{space 4}-.4010689{col 67}{space 3} .6273201
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2} -2.02824{col 26}{space 2} .1984923{col 37}{space 1}  -10.22{col 46}{space 3}0.000{col 54}{space 4}-2.417278{col 67}{space 3}-1.639203
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .1998673{col 26}{space 2} .1325468{col 54}{space 4} .0544812{col 67}{space 3} .7332238
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.27{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0007
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-572.8615{col 50}     6{col 58} 1157.723{col 69} 1189.115
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. sum Milk_y_l, detail
+
+                          {txt}Milk_y_l
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}        2              1
+{txt} 5%    {res}        5              1
+{txt}10%    {res}        6              1       {txt}Obs         {res}      1,383
+{txt}25%    {res}       10              1       {txt}Sum of wgt. {res}      1,383
+
+{txt}50%    {res}       13                      {txt}Mean          {res} 13.50253
+                        {txt}Largest       Std. dev.     {res} 5.814221
+{txt}75%    {res}       17             31
+{txt}90%    {res}       21             45       {txt}Variance      {res} 33.80517
+{txt}95%    {res}       24             45       {txt}Skewness      {res} .6719945
+{txt}99%    {res}       30             47       {txt}Kurtosis      {res} 4.645192
+{txt}
+{com}. recode Milk_y_l min/10=1 10.1/13=2 13.1/17=3 17/max=4, gen(my)
+{txt}(1,376 differences between {bf:Milk_y_l} and {bf:my})
+
+{com}. tab my
+
+  {txt}RECODE of {c |}
+   Milk_y_l {c |}
+ (Milk_y_l) {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          1 {c |}{res}        462       33.41       33.41
+{txt}          2 {c |}{res}        266       19.23       52.64
+{txt}          3 {c |}{res}        328       23.72       76.36
+{txt}          4 {c |}{res}        327       23.64      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. logistic Event_CM i.my
+{res}
+{txt}{col 1}Logistic regression{col 57}{lalign 13:Number of obs}{col 70} = {res}{ralign 6:1,383}
+{txt}{col 57}{lalign 13:LR chi2({res:3})}{col 70} = {res}{ralign 6:27.54}
+{txt}{col 57}{lalign 13:Prob > chi2}{col 70} = {res}{ralign 6:0.0000}
+{txt}{col 1}{lalign 14:Log likelihood}{col 15} = {res}{ralign 10:-564.81941}{txt}{col 57}{lalign 13:Pseudo R2}{col 70} = {res}{ralign 6:0.0238}
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Odds ratio{col 26}   Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} 1.415501{col 26}{space 2}  .335771{col 37}{space 1}    1.46{col 46}{space 3}0.143{col 54}{space 4} .8891943{col 67}{space 3} 2.253324
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} 1.438009{col 26}{space 2} .3212229{col 37}{space 1}    1.63{col 46}{space 3}0.104{col 54}{space 4} .9281537{col 67}{space 3} 2.227939
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} 2.785391{col 26}{space 2} .5648921{col 37}{space 1}    5.05{col 46}{space 3}0.000{col 54}{space 4} 1.871794{col 67}{space 3} 4.144903
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2} .1105769{col 26}{space 2} .0171815{col 37}{space 1}  -14.17{col 46}{space 3}0.000{col 54}{space 4} .0815464{col 67}{space 3} .1499423
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{p 0 6 2}Note: {bf:_cons} estimates baseline odds{txt}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}-578.5884{col 39}-564.8194{col 50}     4{col 58} 1137.639{col 69} 1158.567
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. glm Event_CM i.my, family(bernoulli) link(logit)
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-566.80913}  
+Iteration 1:{space 2}Log likelihood = {res:-564.83085}  
+Iteration 2:{space 2}Log likelihood = {res:-564.81941}  
+Iteration 3:{space 2}Log likelihood = {res:-564.81941}  
+{res}
+{txt}Generalized linear models{col 51}Number of obs{col 67}={col 69}{res}     1,383
+{txt}Optimization     : {res}ML{txt}{col 51}Residual df{col 67}={col 69}{res}     1,379
+{col 20}{txt}{col 51}Scale parameter{col 67}={col 70}{res}        1
+{txt}Deviance{col 18}={res}{col 20} 1129.638822{txt}{col 51}(1/df) Deviance{col 67}={res}{col 70} .8191725
+{txt}Pearson{col 18}={res}{col 20}        1383{txt}{col 51}(1/df) Pearson{col 67}={res}{col 70} 1.002901
+
+{txt}Variance function: {res}V(u) = {col 27}u*(1-u){col 51}{txt}[{res}Bernoulli{txt}]
+Link function    : {res}g(u) = {col 27}ln(u/(1-u)){col 51}{txt}[{res}Logit{txt}]
+
+{col 51}{help j_glmic##|_new:AIC}{col 67}={res}{col 70} .8225877
+{txt}Log likelihood{col 18}= {res}-564.8194109{txt}{col 51}{help j_glmic##|_new:BIC}{col 67}={res}{col 70}-8843.303
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 14}{c |}{col 26}      OIM
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3474835{col 26}{space 2}   .23721{col 37}{space 1}    1.46{col 46}{space 3}0.143{col 54}{space 4}-.1174395{col 67}{space 3} .8124065
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .3632595{col 26}{space 2} .2233803{col 37}{space 1}    1.63{col 46}{space 3}0.104{col 54}{space 4}-.0745579{col 67}{space 3} .8010768
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} 1.024388{col 26}{space 2} .2028053{col 37}{space 1}    5.05{col 46}{space 3}0.000{col 54}{space 4} .6268973{col 67}{space 3} 1.421879
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.202044{col 26}{space 2} .1553801{col 37}{space 1}  -14.17{col 46}{space 3}0.000{col 54}{space 4}-2.506583{col 67}{space 3}-1.897504
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-564.8194{col 50}     4{col 58} 1137.639{col 69} 1158.567
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.my||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-566.80913}  
+Iteration 1:{space 2}Log likelihood = {res:-564.83085}  
+Iteration 2:{space 2}Log likelihood = {res:-564.81941}  
+Iteration 3:{space 2}Log likelihood = {res:-564.81941}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-563.99186}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-563.99186}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-560.92422}  
+Iteration 2:{space 2}Log likelihood = {res:-560.06747}  
+Iteration 3:{space 2}Log likelihood = {res:-559.49444}  
+Iteration 4:{space 2}Log likelihood = {res:-559.44881}  
+Iteration 5:{space 2}Log likelihood = {res:-559.44874}  
+Iteration 6:{space 2}Log likelihood = {res:-559.44874}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}3{txt}){col 67}={res}{col 70}    27.82
+{txt}Log likelihood = {res}-559.44874{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0000
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3506729{col 26}{space 2} .2410168{col 37}{space 1}    1.45{col 46}{space 3}0.146{col 54}{space 4}-.1217113{col 67}{space 3}  .823057
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .4335027{col 26}{space 2} .2285091{col 37}{space 1}    1.90{col 46}{space 3}0.058{col 54}{space 4}-.0143669{col 67}{space 3} .8813724
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} 1.067286{col 26}{space 2} .2102566{col 37}{space 1}    5.08{col 46}{space 3}0.000{col 54}{space 4} .6551905{col 67}{space 3} 1.479381
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.417937{col 26}{space 2} .2022418{col 37}{space 1}  -11.96{col 46}{space 3}0.000{col 54}{space 4}-2.814324{col 67}{space 3}-2.021551
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2079184{col 26}{space 2} .1373293{col 54}{space 4} .0569741{col 67}{space 3} .7587666
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.74{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-559.4487{col 50}     5{col 58} 1128.897{col 69} 1155.058
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. sum Part_d, detail
+
+                           {txt}Part_d
+{hline 61}
+      Percentiles      Smallest
+ 1%    {res}        1              0
+{txt} 5%    {res}        5              0
+{txt}10%    {res}        8              0       {txt}Obs         {res}      1,383
+{txt}25%    {res}       27              0       {txt}Sum of wgt. {res}      1,383
+
+{txt}50%    {res}       90                      {txt}Mean          {res} 123.1714
+                        {txt}Largest       Std. dev.     {res} 120.7562
+{txt}75%    {res}      183            540
+{txt}90%    {res}      300            540       {txt}Variance      {res} 14582.07
+{txt}95%    {res}      360            630       {txt}Skewness      {res} 1.168353
+{txt}99%    {res}      480            810       {txt}Kurtosis      {res} 4.086794
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. recode Part_d min/27=1 28/90=2 91/185=3 186/max=4, gen(dim)
+{txt}(1,370 differences between {bf:Part_d} and {bf:dim})
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. tab dim
+
+  {txt}RECODE of {c |}
+     Part_d {c |}
+   (Part_d) {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          1 {c |}{res}        354       25.60       25.60
+{txt}          2 {c |}{res}        392       28.34       53.94
+{txt}          3 {c |}{res}        292       21.11       75.05
+{txt}          4 {c |}{res}        345       24.95      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,383      100.00
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. logistic Event_CM i.dim
+{res}
+{txt}{col 1}Logistic regression{col 57}{lalign 13:Number of obs}{col 70} = {res}{ralign 6:1,383}
+{txt}{col 57}{lalign 13:LR chi2({res:3})}{col 70} = {res}{ralign 6:12.04}
+{txt}{col 57}{lalign 13:Prob > chi2}{col 70} = {res}{ralign 6:0.0073}
+{txt}{col 1}{lalign 14:Log likelihood}{col 15} = {res}{ralign 10:-572.56961}{txt}{col 57}{lalign 13:Pseudo R2}{col 70} = {res}{ralign 6:0.0104}
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Odds ratio{col 26}   Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} 1.497029{col 26}{space 2} .2994407{col 37}{space 1}    2.02{col 46}{space 3}0.044{col 54}{space 4}  1.01151{col 67}{space 3} 2.215595
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} 1.074912{col 26}{space 2}  .242651{col 37}{space 1}    0.32{col 46}{space 3}0.749{col 54}{space 4} .6905932{col 67}{space 3} 1.673106
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .7251836{col 26}{space 2} .1696075{col 37}{space 1}   -1.37{col 46}{space 3}0.169{col 54}{space 4} .4585293{col 67}{space 3} 1.146909
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2} .1606557{col 26}{space 2} .0247258{col 37}{space 1}  -11.88{col 46}{space 3}0.000{col 54}{space 4} .1188206{col 67}{space 3} .2172204
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{p 0 6 2}Note: {bf:_cons} estimates baseline odds{txt}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}-578.5884{col 39}-572.5696{col 50}     4{col 58} 1153.139{col 69} 1174.067
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. glm Event_CM i.dim, family(bernoulli) link(logit)
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-573.69761}  
+Iteration 1:{space 2}Log likelihood = {res:-572.57462}  
+Iteration 2:{space 2}Log likelihood = {res:-572.56961}  
+Iteration 3:{space 2}Log likelihood = {res:-572.56961}  
+{res}
+{txt}Generalized linear models{col 51}Number of obs{col 67}={col 69}{res}     1,383
+{txt}Optimization     : {res}ML{txt}{col 51}Residual df{col 67}={col 69}{res}     1,379
+{col 20}{txt}{col 51}Scale parameter{col 67}={col 70}{res}        1
+{txt}Deviance{col 18}={res}{col 20}  1145.13922{txt}{col 51}(1/df) Deviance{col 67}={res}{col 70} .8304128
+{txt}Pearson{col 18}={res}{col 20}        1383{txt}{col 51}(1/df) Pearson{col 67}={res}{col 70} 1.002901
+
+{txt}Variance function: {res}V(u) = {col 27}u*(1-u){col 51}{txt}[{res}Bernoulli{txt}]
+Link function    : {res}g(u) = {col 27}ln(u/(1-u)){col 51}{txt}[{res}Logit{txt}]
+
+{col 51}{help j_glmic##|_new:AIC}{col 67}={res}{col 70} .8337955
+{txt}Log likelihood{col 18}= {res}-572.5696102{txt}{col 51}{help j_glmic##|_new:BIC}{col 67}={res}{col 70}-8827.803
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 14}{c |}{col 26}      OIM
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .4034826{col 26}{space 2} .2000233{col 37}{space 1}    2.02{col 46}{space 3}0.044{col 54}{space 4} .0114442{col 67}{space 3}  .795521
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .0722387{col 26}{space 2} .2257404{col 37}{space 1}    0.32{col 46}{space 3}0.749{col 54}{space 4}-.3702044{col 67}{space 3} .5146818
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.3213309{col 26}{space 2} .2338822{col 37}{space 1}   -1.37{col 46}{space 3}0.169{col 54}{space 4}-.7797315{col 67}{space 3} .1370698
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-1.828491{col 26}{space 2} .1539053{col 37}{space 1}  -11.88{col 46}{space 3}0.000{col 54}{space 4} -2.13014{col 67}{space 3}-1.526843
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-572.5696{col 50}     4{col 58} 1153.139{col 69} 1174.067
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-573.69761}  
+Iteration 1:{space 2}Log likelihood = {res:-572.57462}  
+Iteration 2:{space 2}Log likelihood = {res:-572.56961}  
+Iteration 3:{space 2}Log likelihood = {res:-572.56961}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-571.36531}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-571.36531}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-568.34626}  
+Iteration 2:{space 2}Log likelihood = {res:-567.42243}  
+Iteration 3:{space 2}Log likelihood = {res: -567.1588}  
+Iteration 4:{space 2}Log likelihood = {res:-567.15424}  
+Iteration 5:{space 2}Log likelihood = {res:-567.15423}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}3{txt}){col 67}={res}{col 70}    11.99
+{txt}Log likelihood = {res}-567.15423{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0074
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .4223102{col 26}{space 2} .2046164{col 37}{space 1}    2.06{col 46}{space 3}0.039{col 54}{space 4} .0212695{col 67}{space 3} .8233509
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1374763{col 26}{space 2} .2307779{col 37}{space 1}    0.60{col 46}{space 3}0.551{col 54}{space 4}-.3148401{col 67}{space 3} .5897926
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.3227762{col 26}{space 2} .2378225{col 37}{space 1}   -1.36{col 46}{space 3}0.175{col 54}{space 4}-.7888997{col 67}{space 3} .1433474
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.035298{col 26}{space 2} .2018856{col 37}{space 1}  -10.08{col 46}{space 3}0.000{col 54}{space 4}-2.430986{col 67}{space 3}-1.639609
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2267479{col 26}{space 2}  .147762{col 54}{space 4} .0632195{col 67}{space 3} .8132709
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.83{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-567.1542{col 50}     5{col 58} 1144.308{col 69} 1170.469
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.parity||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-578.22568}  
+Iteration 1:{space 2}Log likelihood = {res:-577.99449}  
+Iteration 2:{space 2}Log likelihood = {res:-577.99436}  
+Iteration 3:{space 2}Log likelihood = {res:-577.99436}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-577.83773}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-577.83773}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-574.64777}  
+Iteration 2:{space 2}Log likelihood = {res:-573.32086}  
+Iteration 3:{space 2}Log likelihood = {res:-572.86666}  
+Iteration 4:{space 2}Log likelihood = {res:-572.86154}  
+Iteration 5:{space 2}Log likelihood = {res:-572.86153}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}4{txt}){col 67}={res}{col 70}     0.93
+{txt}Log likelihood = {res}-572.86153{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.9207
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 6}parity {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .0776285{col 26}{space 2}  .217612{col 37}{space 1}    0.36{col 46}{space 3}0.721{col 54}{space 4}-.3488831{col 67}{space 3} .5041401
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .0799804{col 26}{space 2} .2395566{col 37}{space 1}    0.33{col 46}{space 3}0.738{col 54}{space 4}-.3895419{col 67}{space 3} .5495028
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .2335463{col 26}{space 2} .2454814{col 37}{space 1}    0.95{col 46}{space 3}0.341{col 54}{space 4}-.2475884{col 67}{space 3}  .714681
+{txt}{space 10}5  {c |}{col 14}{res}{space 2} .1131256{col 26}{space 2}  .262349{col 37}{space 1}    0.43{col 46}{space 3}0.666{col 54}{space 4}-.4010689{col 67}{space 3} .6273201
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2} -2.02824{col 26}{space 2} .1984923{col 37}{space 1}  -10.22{col 46}{space 3}0.000{col 54}{space 4}-2.417278{col 67}{space 3}-1.639203
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .1998673{col 26}{space 2} .1325468{col 54}{space 4} .0544812{col 67}{space 3} .7332238
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.27{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0007
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.bcs||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-576.65784}  
+Iteration 1:{space 2}Log likelihood = {res:-576.08919}  
+Iteration 2:{space 2}Log likelihood = {res:-576.08776}  
+Iteration 3:{space 2}Log likelihood = {res:-576.08776}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-575.14831}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-575.14831}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-572.04883}  
+Iteration 2:{space 2}Log likelihood = {res:-570.95494}  
+Iteration 3:{space 2}Log likelihood = {res: -570.7677}  
+Iteration 4:{space 2}Log likelihood = {res:-570.76614}  
+Iteration 5:{space 2}Log likelihood = {res:-570.76613}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}2{txt}){col 67}={res}{col 70}     4.97
+{txt}Log likelihood = {res}-570.76613{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0832
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}bcs {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .2869929{col 26}{space 2} .2007117{col 37}{space 1}    1.43{col 46}{space 3}0.153{col 54}{space 4}-.1063949{col 67}{space 3} .6803807
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .4470417{col 26}{space 2} .2008832{col 37}{space 1}    2.23{col 46}{space 3}0.026{col 54}{space 4} .0533179{col 67}{space 3} .8407656
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.199239{col 26}{space 2} .1960894{col 37}{space 1}  -11.22{col 46}{space 3}0.000{col 54}{space 4}-2.583567{col 67}{space 3}-1.814911
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2158469{col 26}{space 2} .1393916{col 54}{space 4} .0608764{col 67}{space 3}  .765319
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.64{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0006
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-573.69761}  
+Iteration 1:{space 2}Log likelihood = {res:-572.57462}  
+Iteration 2:{space 2}Log likelihood = {res:-572.56961}  
+Iteration 3:{space 2}Log likelihood = {res:-572.56961}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-571.36531}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-571.36531}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-568.34626}  
+Iteration 2:{space 2}Log likelihood = {res:-567.42243}  
+Iteration 3:{space 2}Log likelihood = {res: -567.1588}  
+Iteration 4:{space 2}Log likelihood = {res:-567.15424}  
+Iteration 5:{space 2}Log likelihood = {res:-567.15423}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}3{txt}){col 67}={res}{col 70}    11.99
+{txt}Log likelihood = {res}-567.15423{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0074
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .4223102{col 26}{space 2} .2046164{col 37}{space 1}    2.06{col 46}{space 3}0.039{col 54}{space 4} .0212695{col 67}{space 3} .8233509
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1374763{col 26}{space 2} .2307779{col 37}{space 1}    0.60{col 46}{space 3}0.551{col 54}{space 4}-.3148401{col 67}{space 3} .5897926
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.3227762{col 26}{space 2} .2378225{col 37}{space 1}   -1.36{col 46}{space 3}0.175{col 54}{space 4}-.7888997{col 67}{space 3} .1433474
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.035298{col 26}{space 2} .2018856{col 37}{space 1}  -10.08{col 46}{space 3}0.000{col 54}{space 4}-2.430986{col 67}{space 3}-1.639609
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2267479{col 26}{space 2}  .147762{col 54}{space 4} .0632195{col 67}{space 3} .8132709
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.83{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.my||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-566.80913}  
+Iteration 1:{space 2}Log likelihood = {res:-564.83085}  
+Iteration 2:{space 2}Log likelihood = {res:-564.81941}  
+Iteration 3:{space 2}Log likelihood = {res:-564.81941}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-563.99186}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-563.99186}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-560.92422}  
+Iteration 2:{space 2}Log likelihood = {res:-560.06747}  
+Iteration 3:{space 2}Log likelihood = {res:-559.49444}  
+Iteration 4:{space 2}Log likelihood = {res:-559.44881}  
+Iteration 5:{space 2}Log likelihood = {res:-559.44874}  
+Iteration 6:{space 2}Log likelihood = {res:-559.44874}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}3{txt}){col 67}={res}{col 70}    27.82
+{txt}Log likelihood = {res}-559.44874{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0000
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3506729{col 26}{space 2} .2410168{col 37}{space 1}    1.45{col 46}{space 3}0.146{col 54}{space 4}-.1217113{col 67}{space 3}  .823057
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .4335027{col 26}{space 2} .2285091{col 37}{space 1}    1.90{col 46}{space 3}0.058{col 54}{space 4}-.0143669{col 67}{space 3} .8813724
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} 1.067286{col 26}{space 2} .2102566{col 37}{space 1}    5.08{col 46}{space 3}0.000{col 54}{space 4} .6551905{col 67}{space 3} 1.479381
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.417937{col 26}{space 2} .2022418{col 37}{space 1}  -11.96{col 46}{space 3}0.000{col 54}{space 4}-2.814324{col 67}{space 3}-2.021551
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2079184{col 26}{space 2} .1373293{col 54}{space 4} .0569741{col 67}{space 3} .7587666
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.74{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-573.69761}  
+Iteration 1:{space 2}Log likelihood = {res:-572.57462}  
+Iteration 2:{space 2}Log likelihood = {res:-572.56961}  
+Iteration 3:{space 2}Log likelihood = {res:-572.56961}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-571.36531}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-571.36531}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-568.34626}  
+Iteration 2:{space 2}Log likelihood = {res:-567.42243}  
+Iteration 3:{space 2}Log likelihood = {res: -567.1588}  
+Iteration 4:{space 2}Log likelihood = {res:-567.15424}  
+Iteration 5:{space 2}Log likelihood = {res:-567.15423}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}3{txt}){col 67}={res}{col 70}    11.99
+{txt}Log likelihood = {res}-567.15423{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0074
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .4223102{col 26}{space 2} .2046164{col 37}{space 1}    2.06{col 46}{space 3}0.039{col 54}{space 4} .0212695{col 67}{space 3} .8233509
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1374763{col 26}{space 2} .2307779{col 37}{space 1}    0.60{col 46}{space 3}0.551{col 54}{space 4}-.3148401{col 67}{space 3} .5897926
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.3227762{col 26}{space 2} .2378225{col 37}{space 1}   -1.36{col 46}{space 3}0.175{col 54}{space 4}-.7888997{col 67}{space 3} .1433474
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.035298{col 26}{space 2} .2018856{col 37}{space 1}  -10.08{col 46}{space 3}0.000{col 54}{space 4}-2.430986{col 67}{space 3}-1.639609
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2267479{col 26}{space 2}  .147762{col 54}{space 4} .0632195{col 67}{space 3} .8132709
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.83{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim i.parity||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-573.12183}  
+Iteration 1:{space 2}Log likelihood = {res:-571.88606}  
+Iteration 2:{space 2}Log likelihood = {res:-571.88057}  
+Iteration 3:{space 2}Log likelihood = {res:-571.88057}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-571.30357}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-571.30357}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-568.21752}  
+Iteration 2:{space 2}Log likelihood = {res:-567.04171}  
+Iteration 3:{space 2}Log likelihood = {res:-566.67855}  
+Iteration 4:{space 2}Log likelihood = {res:-566.67296}  
+Iteration 5:{space 2}Log likelihood = {res:-566.67295}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}7{txt}){col 67}={res}{col 70}    12.94
+{txt}Log likelihood = {res}-566.67295{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0736
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .4252188{col 26}{space 2} .2049583{col 37}{space 1}    2.07{col 46}{space 3}0.038{col 54}{space 4}  .023508{col 67}{space 3} .8269297
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1258972{col 26}{space 2} .2316836{col 37}{space 1}    0.54{col 46}{space 3}0.587{col 54}{space 4}-.3281942{col 67}{space 3} .5799887
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.3246268{col 26}{space 2} .2383781{col 37}{space 1}   -1.36{col 46}{space 3}0.173{col 54}{space 4}-.7918392{col 67}{space 3} .1425856
+{txt}{space 12} {c |}
+{space 6}parity {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .0302873{col 26}{space 2} .2203912{col 37}{space 1}    0.14{col 46}{space 3}0.891{col 54}{space 4}-.4016716{col 67}{space 3} .4622462
+{txt}{space 10}3  {c |}{col 14}{res}{space 2}  .089143{col 26}{space 2} .2412364{col 37}{space 1}    0.37{col 46}{space 3}0.712{col 54}{space 4}-.3836718{col 67}{space 3} .5619577
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .2278934{col 26}{space 2} .2476561{col 37}{space 1}    0.92{col 46}{space 3}0.357{col 54}{space 4}-.2575037{col 67}{space 3} .7132905
+{txt}{space 10}5  {c |}{col 14}{res}{space 2} .1132109{col 26}{space 2} .2656677{col 37}{space 1}    0.43{col 46}{space 3}0.670{col 54}{space 4}-.4074882{col 67}{space 3}   .63391
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.109659{col 26}{space 2} .2412717{col 37}{space 1}   -8.74{col 46}{space 3}0.000{col 54}{space 4}-2.582543{col 67}{space 3}-1.636775
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2}  .218767{col 26}{space 2} .1445036{col 54}{space 4} .0599421{col 67}{space 3} .7984203
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.42{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0006
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim i.bcs||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-571.03692}  
+Iteration 1:{space 2}Log likelihood = {res:-569.33284}  
+Iteration 2:{space 2}Log likelihood = {res: -569.3265}  
+Iteration 3:{space 2}Log likelihood = {res: -569.3265}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-567.77431}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-567.77431}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-564.84932}  
+Iteration 2:{space 2}Log likelihood = {res: -564.0242}  
+Iteration 3:{space 2}Log likelihood = {res:-563.86145}  
+Iteration 4:{space 2}Log likelihood = {res:-563.85814}  
+Iteration 5:{space 2}Log likelihood = {res:-563.85814}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}5{txt}){col 67}={res}{col 70}    18.19
+{txt}Log likelihood = {res}-563.85814{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0027
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .4717929{col 26}{space 2} .2076763{col 37}{space 1}    2.27{col 46}{space 3}0.023{col 54}{space 4} .0647549{col 67}{space 3} .8788309
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1608371{col 26}{space 2} .2346411{col 37}{space 1}    0.69{col 46}{space 3}0.493{col 54}{space 4}-.2990511{col 67}{space 3} .6207253
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.3167854{col 26}{space 2} .2406023{col 37}{space 1}   -1.32{col 46}{space 3}0.188{col 54}{space 4}-.7883572{col 67}{space 3} .1547863
+{txt}{space 12} {c |}
+{space 9}bcs {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3295899{col 26}{space 2} .2049884{col 37}{space 1}    1.61{col 46}{space 3}0.108{col 54}{space 4}-.0721799{col 67}{space 3} .7313597
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .5142621{col 26}{space 2} .2037393{col 37}{space 1}    2.52{col 46}{space 3}0.012{col 54}{space 4} .1149403{col 67}{space 3} .9135838
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.356387{col 26}{space 2} .2556777{col 37}{space 1}   -9.22{col 46}{space 3}0.000{col 54}{space 4}-2.857506{col 67}{space 3}-1.855268
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2462044{col 26}{space 2} .1564726{col 54}{space 4} .0708474{col 67}{space 3} .8555943
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.94{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim i.my||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-564.58552}  
+Iteration 1:{space 2}Log likelihood = {res:-562.15916}  
+Iteration 2:{space 2}Log likelihood = {res:-562.14689}  
+Iteration 3:{space 2}Log likelihood = {res:-562.14689}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-561.05045}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-561.05045}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res: -558.0619}  
+Iteration 2:{space 2}Log likelihood = {res:-557.04768}  
+Iteration 3:{space 2}Log likelihood = {res:-556.79681}  
+Iteration 4:{space 2}Log likelihood = {res:-556.79431}  
+Iteration 5:{space 2}Log likelihood = {res:-556.79431}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}6{txt}){col 67}={res}{col 70}    32.60
+{txt}Log likelihood = {res}-556.79431{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0000
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3730905{col 26}{space 2} .2066594{col 37}{space 1}    1.81{col 46}{space 3}0.071{col 54}{space 4}-.0319545{col 67}{space 3} .7781355
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1783845{col 26}{space 2} .2334483{col 37}{space 1}    0.76{col 46}{space 3}0.445{col 54}{space 4}-.2791659{col 67}{space 3} .6359348
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.0945095{col 26}{space 2}  .247178{col 37}{space 1}   -0.38{col 46}{space 3}0.702{col 54}{space 4}-.5789696{col 67}{space 3} .3899506
+{txt}{space 12} {c |}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3065771{col 26}{space 2} .2434028{col 37}{space 1}    1.26{col 46}{space 3}0.208{col 54}{space 4}-.1704837{col 67}{space 3} .7836379
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .3535507{col 26}{space 2} .2346467{col 37}{space 1}    1.51{col 46}{space 3}0.132{col 54}{space 4}-.1063484{col 67}{space 3} .8134498
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .9573895{col 26}{space 2} .2205008{col 37}{space 1}    4.34{col 46}{space 3}0.000{col 54}{space 4} .5252158{col 67}{space 3} 1.389563
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.495272{col 26}{space 2} .2573134{col 37}{space 1}   -9.70{col 46}{space 3}0.000{col 54}{space 4}-2.999597{col 67}{space 3}-1.990947
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2246227{col 26}{space 2} .1471983{col 54}{space 4} .0621798{col 67}{space 3} .8114422
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.71{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim i.my i.parity||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-564.18811}  
+Iteration 1:{space 2}Log likelihood = {res:-561.67909}  
+Iteration 2:{space 2}Log likelihood = {res:-561.66667}  
+Iteration 3:{space 2}Log likelihood = {res:-561.66667}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-561.20704}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-561.20704}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-558.17102}  
+Iteration 2:{space 2}Log likelihood = {res:-557.02225}  
+Iteration 3:{space 2}Log likelihood = {res:-556.60023}  
+Iteration 4:{space 2}Log likelihood = {res:-556.58983}  
+Iteration 5:{space 2}Log likelihood = {res: -556.5898}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}10{txt}){col 67}={res}{col 70}    33.02
+{txt}Log likelihood = {res}-556.5898{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0003
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3744671{col 26}{space 2} .2068492{col 37}{space 1}    1.81{col 46}{space 3}0.070{col 54}{space 4}-.0309498{col 67}{space 3}  .779884
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1843989{col 26}{space 2} .2342984{col 37}{space 1}    0.79{col 46}{space 3}0.431{col 54}{space 4}-.2748174{col 67}{space 3} .6436153
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.0988124{col 26}{space 2} .2476989{col 37}{space 1}   -0.40{col 46}{space 3}0.690{col 54}{space 4}-.5842933{col 67}{space 3} .3866686
+{txt}{space 12} {c |}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3103394{col 26}{space 2} .2438036{col 37}{space 1}    1.27{col 46}{space 3}0.203{col 54}{space 4}-.1675068{col 67}{space 3} .7881857
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .3568618{col 26}{space 2} .2353004{col 37}{space 1}    1.52{col 46}{space 3}0.129{col 54}{space 4}-.1043185{col 67}{space 3} .8180422
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .9662321{col 26}{space 2} .2250324{col 37}{space 1}    4.29{col 46}{space 3}0.000{col 54}{space 4} .5251767{col 67}{space 3} 1.407288
+{txt}{space 12} {c |}
+{space 6}parity {c |}
+{space 10}2  {c |}{col 14}{res}{space 2}-.1226625{col 26}{space 2} .2248894{col 37}{space 1}   -0.55{col 46}{space 3}0.585{col 54}{space 4}-.5634377{col 67}{space 3} .3181126
+{txt}{space 10}3  {c |}{col 14}{res}{space 2}-.0576597{col 26}{space 2}  .246007{col 37}{space 1}   -0.23{col 46}{space 3}0.815{col 54}{space 4}-.5398245{col 67}{space 3} .4245052
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .0085359{col 26}{space 2} .2547239{col 37}{space 1}    0.03{col 46}{space 3}0.973{col 54}{space 4}-.4907139{col 67}{space 3} .5077856
+{txt}{space 10}5  {c |}{col 14}{res}{space 2}-.0401474{col 26}{space 2} .2711853{col 37}{space 1}   -0.15{col 46}{space 3}0.882{col 54}{space 4}-.5716607{col 67}{space 3}  .491366
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.453018{col 26}{space 2} .2823198{col 37}{space 1}   -8.69{col 46}{space 3}0.000{col 54}{space 4}-3.006354{col 67}{space 3}-1.899681
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2211885{col 26}{space 2} .1473814{col 54}{space 4}  .059923{col 67}{space 3}  .816454
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.15{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0007
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim i.my i.bcs||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-563.16888}  
+Iteration 1:{space 2}Log likelihood = {res:-560.41486}  
+Iteration 2:{space 2}Log likelihood = {res:-560.40233}  
+Iteration 3:{space 2}Log likelihood = {res:-560.40233}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-559.06286}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-559.06286}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-556.13751}  
+Iteration 2:{space 2}Log likelihood = {res:-555.45987}  
+Iteration 3:{space 2}Log likelihood = {res:-555.07066}  
+Iteration 4:{space 2}Log likelihood = {res: -555.0498}  
+Iteration 5:{space 2}Log likelihood = {res: -555.0498}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}8{txt}){col 67}={res}{col 70}    35.61
+{txt}Log likelihood = {res}-555.0498{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0000
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .4125151{col 26}{space 2} .2096033{col 37}{space 1}    1.97{col 46}{space 3}0.049{col 54}{space 4} .0017002{col 67}{space 3} .8233301
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1947972{col 26}{space 2}  .237008{col 37}{space 1}    0.82{col 46}{space 3}0.411{col 54}{space 4}  -.26973{col 67}{space 3} .6593243
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.1038161{col 26}{space 2} .2495412{col 37}{space 1}   -0.42{col 46}{space 3}0.677{col 54}{space 4}-.5929078{col 67}{space 3} .3852756
+{txt}{space 12} {c |}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .2594347{col 26}{space 2} .2453365{col 37}{space 1}    1.06{col 46}{space 3}0.290{col 54}{space 4} -.221416{col 67}{space 3} .7402854
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .3170327{col 26}{space 2} .2366801{col 37}{space 1}    1.34{col 46}{space 3}0.180{col 54}{space 4}-.1468518{col 67}{space 3} .7809172
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .8895922{col 26}{space 2} .2241168{col 37}{space 1}    3.97{col 46}{space 3}0.000{col 54}{space 4} .4503314{col 67}{space 3} 1.328853
+{txt}{space 12} {c |}
+{space 9}bcs {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .2329014{col 26}{space 2} .2083681{col 37}{space 1}    1.12{col 46}{space 3}0.264{col 54}{space 4}-.1754925{col 67}{space 3} .6412953
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .3862192{col 26}{space 2} .2085337{col 37}{space 1}    1.85{col 46}{space 3}0.064{col 54}{space 4}-.0224993{col 67}{space 3} .7949377
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.689168{col 26}{space 2} .2910017{col 37}{space 1}   -9.24{col 46}{space 3}0.000{col 54}{space 4}-3.259521{col 67}{space 3}-2.118816
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2402768{col 26}{space 2} .1546022{col 54}{space 4} .0680801{col 67}{space 3} .8480154
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.71{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-573.69761}  
+Iteration 1:{space 2}Log likelihood = {res:-572.57462}  
+Iteration 2:{space 2}Log likelihood = {res:-572.56961}  
+Iteration 3:{space 2}Log likelihood = {res:-572.56961}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-571.36531}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-571.36531}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res:-568.34626}  
+Iteration 2:{space 2}Log likelihood = {res:-567.42243}  
+Iteration 3:{space 2}Log likelihood = {res: -567.1588}  
+Iteration 4:{space 2}Log likelihood = {res:-567.15424}  
+Iteration 5:{space 2}Log likelihood = {res:-567.15423}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}3{txt}){col 67}={res}{col 70}    11.99
+{txt}Log likelihood = {res}-567.15423{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0074
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .4223102{col 26}{space 2} .2046164{col 37}{space 1}    2.06{col 46}{space 3}0.039{col 54}{space 4} .0212695{col 67}{space 3} .8233509
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1374763{col 26}{space 2} .2307779{col 37}{space 1}    0.60{col 46}{space 3}0.551{col 54}{space 4}-.3148401{col 67}{space 3} .5897926
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.3227762{col 26}{space 2} .2378225{col 37}{space 1}   -1.36{col 46}{space 3}0.175{col 54}{space 4}-.7888997{col 67}{space 3} .1433474
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.035298{col 26}{space 2} .2018856{col 37}{space 1}  -10.08{col 46}{space 3}0.000{col 54}{space 4}-2.430986{col 67}{space 3}-1.639609
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2267479{col 26}{space 2}  .147762{col 54}{space 4} .0632195{col 67}{space 3} .8132709
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.83{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-567.1542{col 50}     5{col 58} 1144.308{col 69} 1170.469
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim i.my||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-564.58552}  
+Iteration 1:{space 2}Log likelihood = {res:-562.15916}  
+Iteration 2:{space 2}Log likelihood = {res:-562.14689}  
+Iteration 3:{space 2}Log likelihood = {res:-562.14689}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-561.05045}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-561.05045}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res: -558.0619}  
+Iteration 2:{space 2}Log likelihood = {res:-557.04768}  
+Iteration 3:{space 2}Log likelihood = {res:-556.79681}  
+Iteration 4:{space 2}Log likelihood = {res:-556.79431}  
+Iteration 5:{space 2}Log likelihood = {res:-556.79431}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}6{txt}){col 67}={res}{col 70}    32.60
+{txt}Log likelihood = {res}-556.79431{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0000
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3730905{col 26}{space 2} .2066594{col 37}{space 1}    1.81{col 46}{space 3}0.071{col 54}{space 4}-.0319545{col 67}{space 3} .7781355
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1783845{col 26}{space 2} .2334483{col 37}{space 1}    0.76{col 46}{space 3}0.445{col 54}{space 4}-.2791659{col 67}{space 3} .6359348
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.0945095{col 26}{space 2}  .247178{col 37}{space 1}   -0.38{col 46}{space 3}0.702{col 54}{space 4}-.5789696{col 67}{space 3} .3899506
+{txt}{space 12} {c |}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3065771{col 26}{space 2} .2434028{col 37}{space 1}    1.26{col 46}{space 3}0.208{col 54}{space 4}-.1704837{col 67}{space 3} .7836379
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .3535507{col 26}{space 2} .2346467{col 37}{space 1}    1.51{col 46}{space 3}0.132{col 54}{space 4}-.1063484{col 67}{space 3} .8134498
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .9573895{col 26}{space 2} .2205008{col 37}{space 1}    4.34{col 46}{space 3}0.000{col 54}{space 4} .5252158{col 67}{space 3} 1.389563
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.495272{col 26}{space 2} .2573134{col 37}{space 1}   -9.70{col 46}{space 3}0.000{col 54}{space 4}-2.999597{col 67}{space 3}-1.990947
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2246227{col 26}{space 2} .1471983{col 54}{space 4} .0621798{col 67}{space 3} .8114422
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.71{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat ic
+
+{txt}Akaike's information criterion and Bayesian information criterion
+
+{hline 13}{c TT}{hline 63}
+       Model {c |}          N   ll(null)  ll(model)      df        AIC        BIC
+{hline 13}{c +}{hline 63}
+{ralign 12:.}{col 14}{c |}{res}{col 16}     1,383{col 28}        .{col 39}-556.7943{col 50}     8{col 58} 1129.589{col 69} 1171.445
+{txt}{hline 13}{c BT}{hline 63}
+{p 0 6 0 77}Note: BIC uses N = number of observations. See {helpb bic_note:{bind:[R] IC note}}.{p_end}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat icc
+
+{txt}Residual intraclass correlation
+
+{res}{col 1}{text}{hline 29}{c TT}{hline 12}{hline 12}{hline 12}{hline 12}
+{col 1}{text}                       Level{col 30}{c |}        ICC{col 43}  Std. err.{col 55}    [95% conf. interval]
+{res}{col 1}{text}{hline 29}{c +}{hline 12}{hline 12}{hline 12}{hline 12}
+{col 1}{text}                         FID{col 30}{c |}{result}{space 2} .0639133{col 43}{space 1} .0392064{col 55}{space 3} .0185498{col 67}{space 3} .1978495
+{col 1}{text}{hline 29}{c BT}{hline 12}{hline 12}{hline 12}{hline 12}
+{res}{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. predict phat, mu
+{txt}(predictions based on fixed effects and posterior means of random effects)
+{res}{txt}(using 7 quadrature points)
+{res}{txt}
+{com}. roctab Event_CM phat
+{res}
+{txt}{col 23}ROC{col 32}{col 46}{space 1}Asymptotic normal{space 2}
+           Obs       area     Std. err.      [95% conf. interval]
+     {hline 60}
+{col 5}{res}     1,383{col 18}  0.6882{col 31}  0.0196{col 46} 0.64974{col 58} 0.72674
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. logit Event_CM i.dim i.my
+
+{res}{txt}Iteration 0:{space 2}Log likelihood = {res:-578.58839}  
+Iteration 1:{space 2}Log likelihood = {res: -562.8279}  
+Iteration 2:{space 2}Log likelihood = {res:-562.14757}  
+Iteration 3:{space 2}Log likelihood = {res:-562.14689}  
+Iteration 4:{space 2}Log likelihood = {res:-562.14689}  
+{res}
+{txt}{col 1}Logistic regression{col 57}{lalign 13:Number of obs}{col 70} = {res}{ralign 6:1,383}
+{txt}{col 57}{lalign 13:LR chi2({res:6})}{col 70} = {res}{ralign 6:32.88}
+{txt}{col 57}{lalign 13:Prob > chi2}{col 70} = {res}{ralign 6:0.0000}
+{txt}{col 1}{lalign 14:Log likelihood}{col 15} = {res}{ralign 10:-562.14689}{txt}{col 57}{lalign 13:Pseudo R2}{col 70} = {res}{ralign 6:0.0284}
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2}   .36066{col 26}{space 2} .2020194{col 37}{space 1}    1.79{col 46}{space 3}0.074{col 54}{space 4}-.0352907{col 67}{space 3} .7566108
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1219803{col 26}{space 2} .2284004{col 37}{space 1}    0.53{col 46}{space 3}0.593{col 54}{space 4}-.3256763{col 67}{space 3} .5696368
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.1058157{col 26}{space 2} .2424928{col 37}{space 1}   -0.44{col 46}{space 3}0.663{col 54}{space 4}-.5810928{col 67}{space 3} .3694615
+{txt}{space 12} {c |}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3032255{col 26}{space 2} .2394183{col 37}{space 1}    1.27{col 46}{space 3}0.205{col 54}{space 4}-.1660256{col 67}{space 3} .7724767
+{txt}{space 10}3  {c |}{col 14}{res}{space 2}  .283527{col 26}{space 2}  .229084{col 37}{space 1}    1.24{col 46}{space 3}0.216{col 54}{space 4}-.1654694{col 67}{space 3} .7325235
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .9162755{col 26}{space 2} .2121585{col 37}{space 1}    4.32{col 46}{space 3}0.000{col 54}{space 4} .5004526{col 67}{space 3} 1.332098
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.261514{col 26}{space 2} .2163572{col 37}{space 1}  -10.45{col 46}{space 3}0.000{col 54}{space 4}-2.685567{col 67}{space 3}-1.837462
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. estat gof, group(10)
+{txt}{p 0 6 2}note: obs collapsed on 10 quantiles of estimated probabilities.
+
+Goodness-of-fit test after logistic model
+Variable: {res}Event_CM
+
+{txt}{ralign 23:Number of observations} = {res}{ralign 6:1,383}
+{txt}{ralign 23:Number of groups} = {res}{ralign 6:10}
+{txt}{ralign 23:Hosmer–Lemeshow chi2({res:8})} = {res}{ralign 6:2.11}
+{txt}{ralign 23:Prob > chi2} = {res}{ralign 6:0.9773}
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. regress Event_CM i.dim i.my i.FID
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     1,383
+{txt}{hline 13}{c +}{hline 34}   F(29, 1353)     = {res}     2.90
+{txt}       Model {c |} {res} 10.1895936        29  .351365297   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}   163.7193     1,353  .121004656   {txt}R-squared       ={res}    0.0586
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.0384
+{txt}       Total {c |} {res} 173.908894     1,382  .125838563   {txt}Root MSE        =   {res} .34786
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      t{col 46}   P>|t|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .0577446{col 26}{space 2} .0259351{col 37}{space 1}    2.23{col 46}{space 3}0.026{col 54}{space 4} .0068672{col 67}{space 3}  .108622
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .0288188{col 26}{space 2}  .028087{col 37}{space 1}    1.03{col 46}{space 3}0.305{col 54}{space 4}  -.02628{col 67}{space 3} .0839175
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.0014996{col 26}{space 2} .0278483{col 37}{space 1}   -0.05{col 46}{space 3}0.957{col 54}{space 4}-.0561301{col 67}{space 3} .0531309
+{txt}{space 12} {c |}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .0308627{col 26}{space 2} .0276125{col 37}{space 1}    1.12{col 46}{space 3}0.264{col 54}{space 4}-.0233052{col 67}{space 3} .0850307
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .0403492{col 26}{space 2}  .026774{col 37}{space 1}    1.51{col 46}{space 3}0.132{col 54}{space 4}-.0121739{col 67}{space 3} .0928723
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .1283579{col 26}{space 2} .0278239{col 37}{space 1}    4.61{col 46}{space 3}0.000{col 54}{space 4} .0737751{col 67}{space 3} .1829406
+{txt}{space 12} {c |}
+{space 9}FID {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .0594629{col 26}{space 2} .0952303{col 37}{space 1}    0.62{col 46}{space 3}0.532{col 54}{space 4}-.1273523{col 67}{space 3} .2462781
+{txt}{space 10}3  {c |}{col 14}{res}{space 2}-.1221269{col 26}{space 2} .0988555{col 37}{space 1}   -1.24{col 46}{space 3}0.217{col 54}{space 4}-.3160535{col 67}{space 3} .0717998
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .0766644{col 26}{space 2} .0835446{col 37}{space 1}    0.92{col 46}{space 3}0.359{col 54}{space 4}-.0872266{col 67}{space 3} .2405554
+{txt}{space 10}5  {c |}{col 14}{res}{space 2} .1652288{col 26}{space 2} .0896786{col 37}{space 1}    1.84{col 46}{space 3}0.066{col 54}{space 4}-.0106953{col 67}{space 3}  .341153
+{txt}{space 10}6  {c |}{col 14}{res}{space 2}-.0528695{col 26}{space 2} .1104845{col 37}{space 1}   -0.48{col 46}{space 3}0.632{col 54}{space 4}-.2696091{col 67}{space 3}   .16387
+{txt}{space 10}7  {c |}{col 14}{res}{space 2}  .014466{col 26}{space 2} .0964183{col 37}{space 1}    0.15{col 46}{space 3}0.881{col 54}{space 4}-.1746796{col 67}{space 3} .2036117
+{txt}{space 10}8  {c |}{col 14}{res}{space 2} .1259356{col 26}{space 2} .1054971{col 37}{space 1}    1.19{col 46}{space 3}0.233{col 54}{space 4}-.0810201{col 67}{space 3} .3328913
+{txt}{space 10}9  {c |}{col 14}{res}{space 2} .0529905{col 26}{space 2} .1012044{col 37}{space 1}    0.52{col 46}{space 3}0.601{col 54}{space 4}-.1455442{col 67}{space 3} .2515251
+{txt}{space 9}10  {c |}{col 14}{res}{space 2} .1179259{col 26}{space 2} .1000965{col 37}{space 1}    1.18{col 46}{space 3}0.239{col 54}{space 4}-.0784353{col 67}{space 3}  .314287
+{txt}{space 9}11  {c |}{col 14}{res}{space 2}  .041433{col 26}{space 2} .1057087{col 37}{space 1}    0.39{col 46}{space 3}0.695{col 54}{space 4}-.1659378{col 67}{space 3} .2488038
+{txt}{space 9}12  {c |}{col 14}{res}{space 2} .1533943{col 26}{space 2} .1005162{col 37}{space 1}    1.53{col 46}{space 3}0.127{col 54}{space 4}-.0437903{col 67}{space 3} .3505789
+{txt}{space 9}13  {c |}{col 14}{res}{space 2} .0692105{col 26}{space 2} .0974391{col 37}{space 1}    0.71{col 46}{space 3}0.478{col 54}{space 4}-.1219377{col 67}{space 3} .2603586
+{txt}{space 9}14  {c |}{col 14}{res}{space 2}-.0291135{col 26}{space 2} .0953625{col 37}{space 1}   -0.31{col 46}{space 3}0.760{col 54}{space 4} -.216188{col 67}{space 3} .1579609
+{txt}{space 9}15  {c |}{col 14}{res}{space 2} .0793676{col 26}{space 2} .0870858{col 37}{space 1}    0.91{col 46}{space 3}0.362{col 54}{space 4}-.0914703{col 67}{space 3} .2502055
+{txt}{space 9}16  {c |}{col 14}{res}{space 2} .0340999{col 26}{space 2} .0901664{col 37}{space 1}    0.38{col 46}{space 3}0.705{col 54}{space 4}-.1427812{col 67}{space 3} .2109811
+{txt}{space 9}17  {c |}{col 14}{res}{space 2} .0376972{col 26}{space 2} .0978568{col 37}{space 1}    0.39{col 46}{space 3}0.700{col 54}{space 4}-.1542703{col 67}{space 3} .2296648
+{txt}{space 9}18  {c |}{col 14}{res}{space 2} .1154068{col 26}{space 2} .0935059{col 37}{space 1}    1.23{col 46}{space 3}0.217{col 54}{space 4}-.0680254{col 67}{space 3}  .298839
+{txt}{space 9}19  {c |}{col 14}{res}{space 2}  .045641{col 26}{space 2} .1089448{col 37}{space 1}    0.42{col 46}{space 3}0.675{col 54}{space 4}-.1680781{col 67}{space 3} .2593601
+{txt}{space 9}20  {c |}{col 14}{res}{space 2}-.0001419{col 26}{space 2} .0829676{col 37}{space 1}   -0.00{col 46}{space 3}0.999{col 54}{space 4} -.162901{col 67}{space 3} .1626173
+{txt}{space 9}21  {c |}{col 14}{res}{space 2} .0717403{col 26}{space 2} .1003244{col 37}{space 1}    0.72{col 46}{space 3}0.475{col 54}{space 4} -.125068{col 67}{space 3} .2685485
+{txt}{space 9}22  {c |}{col 14}{res}{space 2} .1003369{col 26}{space 2}  .078488{col 37}{space 1}    1.28{col 46}{space 3}0.201{col 54}{space 4}-.0536344{col 67}{space 3} .2543083
+{txt}{space 9}23  {c |}{col 14}{res}{space 2}-.0756333{col 26}{space 2} .0890666{col 37}{space 1}   -0.85{col 46}{space 3}0.396{col 54}{space 4}-.2503568{col 67}{space 3} .0990903
+{txt}{space 9}24  {c |}{col 14}{res}{space 2}-.0895665{col 26}{space 2} .0986216{col 37}{space 1}   -0.91{col 46}{space 3}0.364{col 54}{space 4}-.2830342{col 67}{space 3} .1039013
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2} .0214269{col 26}{space 2} .0804117{col 37}{space 1}    0.27{col 46}{space 3}0.790{col 54}{space 4}-.1363182{col 67}{space 3}  .179172
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. vif
+
+{txt}    Variable {c |}       VIF       1/VIF  
+{hline 13}{c +}{hline 22}
+{space 9}dim {c |}
+{space 10}2  {c |} {res}     1.56    0.640455
+{txt}{space 10}3  {c |} {res}     1.50    0.665896
+{txt}{space 10}4  {c |} {res}     1.66    0.602575
+{txt}{space 10}my {c |}
+{space 10}2  {c |} {res}     1.35    0.738717
+{txt}{space 10}3  {c |} {res}     1.48    0.674638
+{txt}{space 10}4  {c |} {res}     1.60    0.626002
+{txt}{space 9}FID {c |}
+{space 10}2  {c |} {res}     2.84    0.352054
+{txt}{space 10}3  {c |} {res}     2.45    0.408587
+{txt}{space 10}4  {c |} {res}     5.94    0.168432
+{txt}{space 10}5  {c |} {res}     3.51    0.284896
+{txt}{space 10}6  {c |} {res}     1.89    0.528997
+{txt}{space 10}7  {c |} {res}     2.69    0.371223
+{txt}{space 10}8  {c |} {res}     2.08    0.480702
+{txt}{space 10}9  {c |} {res}     2.32    0.430653
+{txt}{space 9}10  {c |} {res}     2.35    0.425373
+{txt}{space 9}11  {c |} {res}     2.09    0.478780
+{txt}{space 9}12  {c |} {res}     2.37    0.421828
+{txt}{space 9}13  {c |} {res}     2.60    0.384297
+{txt}{space 9}14  {c |} {res}     2.71    0.369506
+{txt}{space 9}15  {c |} {res}     4.50    0.222147
+{txt}{space 9}16  {c |} {res}     3.55    0.281821
+{txt}{space 9}17  {c |} {res}     2.55    0.392278
+{txt}{space 9}18  {c |} {res}     3.01    0.332180
+{txt}{space 9}19  {c |} {res}     2.03    0.492963
+{txt}{space 9}20  {c |} {res}     6.05    0.165414
+{txt}{space 9}21  {c |} {res}     2.44    0.409630
+{txt}{space 9}22  {c |} {res}    14.52    0.068885
+{txt}{space 9}23  {c |} {res}     3.70    0.270057
+{txt}{space 9}24  {c |} {res}     2.51    0.397993
+{txt}{hline 13}{c +}{hline 22}
+    Mean VIF {c |} {res}     3.10
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm Event_CM i.dim i.my||FID:, family(bernoulli) link(logit)
+{res}{txt}
+Fitting fixed-effects model:
+
+Iteration 0:{space 2}Log likelihood = {res:-564.58552}  
+Iteration 1:{space 2}Log likelihood = {res:-562.15916}  
+Iteration 2:{space 2}Log likelihood = {res:-562.14689}  
+Iteration 3:{space 2}Log likelihood = {res:-562.14689}  
+
+Refining starting values:
+
+Grid node 0:{space 2}Log likelihood = {res:-561.05045}
+
+Fitting full model:
+{res}
+{txt}Iteration 0:{space 2}Log likelihood = {res:-561.05045}  (not concave)
+Iteration 1:{space 2}Log likelihood = {res: -558.0619}  
+Iteration 2:{space 2}Log likelihood = {res:-557.04768}  
+Iteration 3:{space 2}Log likelihood = {res:-556.79681}  
+Iteration 4:{space 2}Log likelihood = {res:-556.79431}  
+Iteration 5:{space 2}Log likelihood = {res:-556.79431}  
+{res}
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}6{txt}){col 67}={res}{col 70}    32.60
+{txt}Log likelihood = {res}-556.79431{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0000
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3730905{col 26}{space 2} .2066594{col 37}{space 1}    1.81{col 46}{space 3}0.071{col 54}{space 4}-.0319545{col 67}{space 3} .7781355
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .1783845{col 26}{space 2} .2334483{col 37}{space 1}    0.76{col 46}{space 3}0.445{col 54}{space 4}-.2791659{col 67}{space 3} .6359348
+{txt}{space 10}4  {c |}{col 14}{res}{space 2}-.0945095{col 26}{space 2}  .247178{col 37}{space 1}   -0.38{col 46}{space 3}0.702{col 54}{space 4}-.5789696{col 67}{space 3} .3899506
+{txt}{space 12} {c |}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} .3065771{col 26}{space 2} .2434028{col 37}{space 1}    1.26{col 46}{space 3}0.208{col 54}{space 4}-.1704837{col 67}{space 3} .7836379
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} .3535507{col 26}{space 2} .2346467{col 37}{space 1}    1.51{col 46}{space 3}0.132{col 54}{space 4}-.1063484{col 67}{space 3} .8134498
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .9573895{col 26}{space 2} .2205008{col 37}{space 1}    4.34{col 46}{space 3}0.000{col 54}{space 4} .5252158{col 67}{space 3} 1.389563
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}-2.495272{col 26}{space 2} .2573134{col 37}{space 1}   -9.70{col 46}{space 3}0.000{col 54}{space 4}-2.999597{col 67}{space 3}-1.990947
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2246227{col 26}{space 2} .1471983{col 54}{space 4} .0621798{col 67}{space 3} .8114422
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.71{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. do "C:\Users\Shuvo\AppData\Local\Temp\STD688c_000000.tmp"
+{txt}
+{com}. meglm, or
+
+{txt}Mixed-effects GLM{col 49}{txt}Number of obs{col 67}={res}{col 69}     1,383
+{txt}Family: {txt}Bernoulli
+{txt}Link:   {txt}Logit
+{txt}Group variable: {res}FID{col 49}{txt}Number of groups{col 67}={res}{col 69}        24
+
+{col 49}{txt}Obs per group:
+{col 63}{txt}min{col 67}={res}{col 69}        19
+{col 63}{txt}avg{col 67}={res}{col 69}      57.6
+{col 63}{txt}max{col 67}={res}{col 69}       402
+
+{txt}Integration method: {res}mvaghermite{col 49}{txt}Integration pts.{col 67}={col 78}{res}7
+
+{col 49}{txt}Wald chi2({res}6{txt}){col 67}={res}{col 70}    32.60
+{txt}Log likelihood = {res}-556.79431{col 49}{txt}Prob > chi2{col 67}={res}{col 73}0.0000
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}    Event_CM{col 14}{c |} Odds ratio{col 26}   Std. err.{col 38}      z{col 46}   P>|z|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}dim {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} 1.452216{col 26}{space 2} .3001141{col 37}{space 1}    1.81{col 46}{space 3}0.071{col 54}{space 4} .9685506{col 67}{space 3} 2.177409
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} 1.195285{col 26}{space 2} .2790372{col 37}{space 1}    0.76{col 46}{space 3}0.445{col 54}{space 4} .7564144{col 67}{space 3} 1.888787
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} .9098191{col 26}{space 2} .2248873{col 37}{space 1}   -0.38{col 46}{space 3}0.702{col 54}{space 4} .5604756{col 67}{space 3} 1.476908
+{txt}{space 12} {c |}
+{space 10}my {c |}
+{space 10}2  {c |}{col 14}{res}{space 2} 1.358766{col 26}{space 2} .3307275{col 37}{space 1}    1.26{col 46}{space 3}0.208{col 54}{space 4} .8432568{col 67}{space 3} 2.189423
+{txt}{space 10}3  {c |}{col 14}{res}{space 2} 1.424115{col 26}{space 2}  .334164{col 37}{space 1}    1.51{col 46}{space 3}0.132{col 54}{space 4} .8991113{col 67}{space 3} 2.255676
+{txt}{space 10}4  {c |}{col 14}{res}{space 2} 2.604887{col 26}{space 2} .5743798{col 37}{space 1}    4.34{col 46}{space 3}0.000{col 54}{space 4} 1.690824{col 67}{space 3} 4.013097
+{txt}{space 12} {c |}
+{space 7}_cons {c |}{col 14}{res}{space 2}  .082474{col 26}{space 2} .0212217{col 37}{space 1}   -9.70{col 46}{space 3}0.000{col 54}{space 4} .0498071{col 67}{space 3} .1365661
+{txt}{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}{res}FID         {col 14}{txt}{c |}
+{space 3}var(_cons){c |}{col 14}{res}{space 2} .2246227{col 26}{space 2} .1471983{col 54}{space 4} .0621798{col 67}{space 3} .8114422
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{p 0 6 2}Note: {help eform_option:Estimates are transformed} only in the first equation to odds ratios.{p_end}
+{p 0 6 2}Note: {bf:_cons} estimates baseline odds (conditional on zero random effects){txt}.{p_end}
+{txt}LR test vs. logistic model: {txt}{help j_chibar##|_new:chibar2(01) =}{res} 10.71{col 55}{txt}Prob >= chibar2 = {res}{col 73}0.0005
+{txt}
+{com}. 
+{txt}end of do-file
+
+{com}. log close
+      {txt}name:  {res}<unnamed>
+       {txt}log:  {res}D:\All works\Rukan Sir\Courses\Pre conference course\Data analysis.smcl
+  {txt}log type:  {res}smcl
+ {txt}closed on:  {res}27 Sep 2025, 22:19:08
+{txt}{.-}
+{smcl}
+{txt}{sf}{ul off}
